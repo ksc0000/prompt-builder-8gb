@@ -140,7 +140,7 @@ ComfyUI-GGUF は `ComfyUI/custom_nodes/` に入れ、その `requirements.txt`�
 
 ## ライセンス
 
-未決 (MIT か Apache-2.0 をオーナーが決める)。
+MIT License（[LICENSE](LICENSE)）。
 モデルの重みとカスタムノードはこのリポジトリに含まれず、それぞれのライセンスに従います。
 
 ---
@@ -198,4 +198,4 @@ These rules are a feature: on by default, in the code (`prompt.py`), and **not**
 NVIDIA only; resolutions capped to fit 8 GB; klein ignores negative prompts; Japanese UI; tested on Windows 11 only.
 
 ### License
-未決 (MIT か Apache-2.0 をオーナーが決める) — undecided (the owner will choose MIT or Apache-2.0). Model weights and custom nodes are not included and keep their own licenses.
+MIT License (see [LICENSE](LICENSE)). Model weights and custom nodes are not included and keep their own licenses.
