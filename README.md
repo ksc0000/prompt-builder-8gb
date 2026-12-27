@@ -11,7 +11,56 @@
 
 ## スクリーンショット
 
-（ここに画面の画像を入れる予定 / screenshot placeholder）
+絵（Animagine）：ボタンを押すと、右の「できたプロンプト」がその場で組み上がります（大人の指定と年齢の否定語はサーバーが必ず足します）。
+
+![Animagine モードの画面](docs/images/ui-anima.png)
+
+絵（klein）：同じボタンが文章になります。参照画像を入れると「同じ人物で別の場面」の文になります。
+
+![klein モードの画面](docs/images/ui-klein.png)
+
+ギャラリー：作った絵と動画。「この絵を動画に」「klein に」で次の生成に回せます。
+
+![ギャラリー](docs/images/ui-gallery.png)
+
+## 例 / Examples
+
+下の絵はすべて、このツールで生成したものです（架空の大人の人物。実在の人物・既存のキャラクターではありません）。
+All images below were generated with this tool (fictional adults; no real people or existing characters).
+
+![例の一覧 / example grid](docs/images/examples-grid.jpg)
+
+| # | 場面 / scene | モード / mode | モデル / model |
+|---|---|---|---|
+| 1 | オフィス / office | anima | Animagine XL 4.0 |
+| 2 | バリスタ / barista | anima | Animagine XL 4.0 |
+| 3 | 着物と桜 / kimono, cherry blossoms | anima | Animagine XL 4.0 |
+| 4 | 山歩き / hiking | anima | Animagine XL 4.0 |
+| 5 | シェフ / chef | anima | Animagine XL 4.0 |
+| 6 | ステージで歌う / singing on stage | anima | Animagine XL 4.0 |
+| 7 | 雪の街 / winter coat in snow | anima | Animagine XL 4.0 |
+| 8 | 雨の日 / rainy day | anima | Animagine XL 4.0 |
+| 9 | アトリエ / painter's studio | anima | Animagine XL 4.0 |
+| 10 | ゲーム / gaming at a desk | anima | Animagine XL 4.0 |
+| 11 | 研究室 / science lab | klein | FLUX.2 klein 4B (fp8) |
+| 12 | 花屋 / florist | klein | FLUX.2 klein 4B (fp8) |
+| 13 | 木工の工房 / woodworking shop | anima | Animagine XL 4.0 |
+| 14 | 夕方の川べり / riverside at sunset | anima | Animagine XL 4.0 |
+| 15 | 温室 / greenhouse | anima | Animagine XL 4.0 |
+| 16 | 湖畔のキャンプ / camping by a lake | anima | Animagine XL 4.0 |
+
+1 枚ずつの絵は [docs/images](docs/images) にあります（`example-01-office.jpg` …）。どれも 832×1216 で生成し、README 用に縮小しています。
+Individual images are in [docs/images](docs/images); all were generated at 832×1216 and resized for the README.
+
+klein の参照画像：左の絵（anima）を参照に「同じ人物で、雨の街・紺のレインコート・透明な傘」と指定した例（右）。
+klein with a reference image: the left image (anima) used as the reference for "same person, rainy street, navy raincoat, clear umbrella" (right).
+
+![klein の参照画像の例](docs/images/example-klein-reference.jpg)
+
+Wan2.2：上の左の絵を最初のコマにした 49 コマ（約 2 秒）の動画から、12 コマおきに抜き出したもの（まばたき→首をかしげる）。
+Wan2.2: frames (every 12th) from a 49-frame (about 2 s) clip that uses the left image above as its first frame (blink, then a small head tilt).
+
+![Wan2.2 の動画のコマ](docs/images/example-wan-frames.jpg)
 
 ## 必要なもの
 
@@ -163,8 +212,8 @@ A local web UI for building image/video prompts with buttons plus free text, and
 
 The UI text is Japanese only.
 
-### Screenshots
-(placeholder)
+### Screenshots and examples
+See [スクリーンショット](#スクリーンショット) and [例 / Examples](#例--examples) above: the Animagine and klein screens with the prompt being built, the gallery, and a 4×4 grid of images generated with this tool (mode and model listed per image).
 
 ### Requirements
 - NVIDIA GPU with 8 GB+ VRAM and `nvidia-smi`
