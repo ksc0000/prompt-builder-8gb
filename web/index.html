@@ -433,7 +433,14 @@ function formatCopy(m, pos, neg, st, seed) {
 // ComfyUI に送るのと同じ文（サーバーで組み立てた後）をその場で取り直してコピー
 async function copyBuilt(kind) {
   try {
-    const r = await api('/api/copy-text', {state:state(), settings:settingsNow(), seed:+$('#seed').value});
+    let r;
+    try { r = await api('/api/copy-text', {state:state(), settings:settingsNow(), seed:+$('#seed').value}); }
+    catch (e) {
+      if (e.message !== 'not found') throw e;
+      // 古いサーバー（再起動前）：組み立ては同じ /api/preview を使い、設定は画面の値で書く
+      const b = await api('/api/preview', state());
+      r = {...b, text:formatCopy(mode, b.positive, b.negative, settingsNow(), +$('#seed').value)};
+    }
     await copyText(kind === 'pos' ? r.positive : kind === 'neg' ? r.negative : r.text);
     api('/api/history', state()).then(history).catch(() => {});
   } catch (e) { toast(e.message, true); }
@@ -626,7 +633,8 @@ async function init() {
   $('#presetLoad').onclick = () => { const p = presets[$('#presetList').value]; if (p) load(p); };
   $('#presetDel').onclick = () => { const n = $('#presetList').value; if (n && confirm(`プリセット「${n}」を削除しますか？`)) api('/api/presets', {name:n, delete:true}).then(showPresets); };
   $('#histLoad').onclick = () => { const h = hist[$('#history').value]; if (h) load(h.state); };
-  await loadTemplates();
+  try { await loadTemplates(); }
+  catch (e) { $('#tplList').replaceChildren(el('span', {className:'warn', textContent:'テンプレートを読めません（サーバーを再起動すると使えます）: ' + e.message})); }
   setMode('anima');
   showPresets(await api('/api/presets'));
   await history(); await gallery(); await poll();
