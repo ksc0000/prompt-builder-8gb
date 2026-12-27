@@ -41,6 +41,18 @@ textarea.prompt.edited{border-color:var(--warn)}
 .card img,.card video{width:100%;height:220px;object-fit:contain;background:#000}
 .card button{font-size:12px;padding:1px 6px}
 #thumb img{max-height:140px;border-radius:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:#10231f;font-weight:bold;padding:6px 16px;border-radius:18px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}#toast.bad{background:#ff9d9d}
+#tplTabs button{padding:1px 9px;font-size:12px}
+#tplList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;max-height:248px;overflow:auto;margin-top:6px}
+.tpl{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:4px 8px;gap:0}
+.tpl.on{background:#1f3330;border-color:var(--acc);color:var(--fg)}
+.tpl small{color:var(--dim);font-size:11px}
+.tpl .badge{margin-left:0}
+#tplApply{border:1px dashed var(--acc);border-radius:6px;padding:6px 8px;margin-top:6px}
+#tplApply label{display:flex;gap:6px;align-items:center;margin:3px 0;flex-wrap:wrap}
+#tplApply select{max-width:240px}
+.copyrow button{font-size:12px;padding:2px 9px}
 </style>
 </head>
 <body>
@@ -52,6 +64,20 @@ textarea.prompt.edited{border-color:var(--warn)}
 </header>
 <main>
 <div id="left">
+  <section id="tplBox">
+    <h3>テンプレート <span class="dim">選ぶ → 差し込み口を決める → 読み込む（その後も全部変えられます）</span></h3>
+    <div class="items" id="tplTabs"></div>
+    <div class="row"><input id="tplSearch" placeholder="さがす（例：雨、オフィス、wave）" style="flex:1;min-width:0"><label class="dim"><input type="checkbox" id="tplModeOnly"> 今のモードで使えるものだけ</label></div>
+    <div id="tplList"></div>
+    <div id="tplApply" hidden></div>
+    <details id="tplMine">
+      <summary class="dim">マイテンプレート（今の状態を保存・名前の変更・削除・書き出し／読み込み）</summary>
+      <div class="row"><input id="tplName" placeholder="テンプレートの名前" style="flex:1;min-width:0"><button id="tplSave">今の状態をテンプレートとして保存</button></div>
+      <div class="row dim" id="tplSlotCats"></div>
+      <div class="row"><button id="tplExport">書き出す（JSON）</button><label><button id="tplImportBtn">読み込む（JSON）</button><input type="file" id="tplImport" accept="application/json,.json" hidden></label>
+        <span class="dim">自分のテンプレートは state/templates.json に保存されます。</span></div>
+    </details>
+  </section>
   <section>
     <h3>人物（大人のみ）</h3>
     <div class="items" id="subject"></div>
@@ -79,9 +105,11 @@ textarea.prompt.edited{border-color:var(--warn)}
   <section>
     <h3>できたプロンプト</h3>
     <div id="err" class="err"></div>
-    <div class="row"><b>肯定</b><button data-copy="pos">コピー</button><span class="badge2" id="posBadge" hidden>手で編集中</span><button id="posReset" hidden>ボタンの内容で作り直す</button><label id="qlWrap"><input type="checkbox" id="qualityLast"> 品質タグを末尾に</label></div>
+    <div class="row copyrow"><button id="copyPos">ポジティブをコピー</button><button id="copyNeg">ネガティブをコピー</button><button id="copyBoth">両方コピー</button>
+      <span class="dim">生成に実際に使う文（大人の指定・年齢の否定語を足した後）をそのままコピーします</span></div>
+    <div class="row"><b>肯定</b><span class="badge2" id="posBadge" hidden>手で編集中</span><button id="posReset" hidden>ボタンの内容で作り直す</button><label id="qlWrap"><input type="checkbox" id="qualityLast"> 品質タグを末尾に</label></div>
     <div id="posWrap"></div>
-    <div class="row"><b>否定</b><button data-copy="neg">コピー</button><span class="badge2" id="negBadge" hidden>手で編集中</span><button id="negReset" hidden>ボタンの内容で作り直す</button></div>
+    <div class="row"><b>否定</b><span class="badge2" id="negBadge" hidden>手で編集中</span><button id="negReset" hidden>ボタンの内容で作り直す</button></div>
     <div id="negWrap"></div>
     <div class="dim">直接書き換えられます。書き換えた後は、ボタンはカーソル位置（触っていなければ末尾）に語を足します。</div>
     <div id="added" class="warn"></div>
@@ -121,6 +149,7 @@ textarea.prompt.edited{border-color:var(--warn)}
   <h3>ギャラリー</h3>
   <div id="gallery"></div>
 </section>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -294,6 +323,8 @@ function render() {
   $('#imageTitle').textContent = mode === 'wan' ? '最初のコマ（必須）' : '参照画像（あると「同じ人で別の場面」になる）';
   $('#thumb').replaceChildren(...(image ? [el('img', {src:'/file/' + image.replace(':', '/')})] : []));
   $('#wanRow').hidden = mode !== 'wan'; $('#cfgWrap').hidden = mode === 'klein'; $('#returnText').checked = s.return_text;
+  renderSlotCats();
+  if ($('#tplModeOnly').checked) renderTplList();
   preview();
 }
 function settingsDefaults() {
@@ -340,17 +371,27 @@ async function gallery() {
       el('div', {className:'row'},
         el('button', {textContent:'この設定をもう一度', onclick:() => again(g)}),
         video ? null : el('button', {textContent:'この絵を動画に', onclick:() => useImage('output:' + f, 'wan')}),
-        video ? null : el('button', {textContent:'klein に', onclick:() => useImage('output:' + f, 'klein')})));
+        video ? null : el('button', {textContent:'klein に', onclick:() => useImage('output:' + f, 'klein')}),
+        el('button', {textContent:'プロンプトをコピー', title:'この作品に使った肯定・否定（動画は設定も）をコピー', onclick:() => copyText(formatCopy(g.mode, g.positive, g.negative, g.settings, g.seed))})));
   }));
   if (!galleryItems.length) $('#gallery').textContent = 'まだありません';
+}
+function applySettings(st) {
+  if (!st) return;
+  if (st.width && st.height) {
+    const v = st.width + 'x' + st.height;
+    if (![...$('#size').options].some(o => o.value === v)) $('#size').append(el('option', {value:v, textContent:v}));
+    $('#size').value = v;
+  }
+  if (st.steps) $('#steps').value = st.steps;
+  if (st.cfg) $('#cfg').value = st.cfg;
+  if (st.length) $('#length').value = st.length >= 73 ? 73 : 49;
+  if (st.pingpong !== undefined) $('#pingpong').checked = !!st.pingpong;
 }
 function again(g) {
   image = g.image || null;
   load(g.ui_state);
-  const st = g.settings, v = st.width + 'x' + st.height;
-  if (![...$('#size').options].some(o => o.value === v)) $('#size').append(el('option', {value:v, textContent:v}));
-  $('#size').value = v; $('#steps').value = st.steps; $('#cfg').value = st.cfg; $('#seed').value = g.seed;
-  if (st.length) { $('#length').value = st.length; $('#pingpong').checked = !!st.pingpong; }
+  applySettings(g.settings); $('#seed').value = g.seed;
 }
 let hist = [], presets = {};
 async function history() {
@@ -359,6 +400,132 @@ async function history() {
 }
 function showPresets(p) { presets = p; $('#presetList').replaceChildren(...Object.keys(p).map(n => el('option', {value:n, textContent:`${n}（${p[n].mode}）`}))); }
 const fail = e => alert(e.message);
+
+// ---- コピー（http://127.0.0.1 でも動くように、だめなら textarea + execCommand） ----
+let toastTimer = 0;
+function toast(t, bad) {
+  const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('show'), bad ? 3000 : 1400);
+}
+async function copyText(text) {
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+  if (!ok) {
+    const ta = el('textarea', {value:text, readOnly:true});
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+    document.body.append(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+  }
+  toast(ok ? 'コピーしました' : 'コピーできませんでした', !ok);
+  return ok;
+}
+function settingsNow() {
+  const [width, height] = $('#size').value.split('x').map(Number);
+  return {width, height, steps:+$('#steps').value, cfg:+$('#cfg').value, length:+$('#length').value, pingpong:$('#pingpong').checked};
+}
+// サーバーの format_copy と同じ形
+function formatCopy(m, pos, neg, st, seed) {
+  const lines = [`Positive: ${pos}`, `Negative: ${neg}`];
+  if (m === 'wan' && st) lines.push(`Settings: ${st.width}x${st.height}, ${st.length} frames, ${st.steps} steps, CFG ${+st.cfg}, seed ${seed >= 0 ? seed : 'random'}` + (st.pingpong ? ', ping-pong' : ''));
+  return lines.join('\n');
+}
+// ComfyUI に送るのと同じ文（サーバーで組み立てた後）をその場で取り直してコピー
+async function copyBuilt(kind) {
+  try {
+    const r = await api('/api/copy-text', {state:state(), settings:settingsNow(), seed:+$('#seed').value});
+    await copyText(kind === 'pos' ? r.positive : kind === 'neg' ? r.negative : r.text);
+    api('/api/history', state()).then(history).catch(() => {});
+  } catch (e) { toast(e.message, true); }
+}
+
+// ---- テンプレート ----
+let TPL = {categories:[], builtin:[], user:[]}, tplTab = 'all', tplSel = null;
+const slotPick = new Set();
+const MODE_LABEL = {anima:'Animagine', klein:'klein', wan:'動画 Wan'};
+const tplAll = () => [...TPL.builtin, ...TPL.user];
+const catLabel = id => (TPL.categories.find(c => c.id === id) || {}).label_ja || id;
+const vcatLabel = id => (V.categories.find(c => c.id === id) || {}).label || id;
+const modeCats = m => new Set(V.categories.filter(c => c.modes.includes(m)).map(c => c.id).concat('free'));
+const tplCats = t => [...t.state.chips.filter(c => c.cat).map(c => c.cat), ...Object.values(t.slots).map(s => s.cat)];
+const tplUsable = (t, m) => t.mode === m || (t.merge && tplCats(t).every(c => modeCats(m).has(c)));
+async function loadTemplates(data) {
+  TPL = data || await api('/api/templates');
+  if (tplSel) tplSel = tplAll().find(t => t.id === tplSel.id) || null;
+  if (!tplSel) $('#tplApply').hidden = true;
+  renderTplTabs(); renderTplList();
+  if (TPL.errors && TPL.errors.length) console.warn('templates:', TPL.errors);
+}
+function renderTplTabs() {
+  const tabs = [['all', 'すべて'], ...TPL.categories.map(c => [c.id, c.label_ja])];
+  $('#tplTabs').replaceChildren(...tabs.map(([id, l]) => el('button', {className:tplTab === id ? 'on' : '',
+    textContent:`${l} ${id === 'all' ? tplAll().length : tplAll().filter(t => t.category === id).length}`,
+    onclick:() => { tplTab = id; renderTplTabs(); renderTplList(); }})));
+}
+function renderTplList() {
+  const q = $('#tplSearch').value.trim().toLowerCase();
+  const hay = t => [t.title_ja, t.title_en, catLabel(t.category), t.mode, t.note_ja, ...t.state.chips.map(c => (c.label || '') + ' ' + (c.tag || '')),
+    ...Object.values(t.slots).map(s => s.label_ja + ' ' + s.default)].join(' ').toLowerCase();
+  const list = tplAll().filter(t => (tplTab === 'all' || t.category === tplTab) && (!$('#tplModeOnly').checked || tplUsable(t, mode)) && (!q || hay(t).includes(q)));
+  $('#tplList').replaceChildren(...list.map(t => el('button', {className:'tpl' + (tplSel && tplSel.id === t.id ? ' on' : ''), title:t.note_ja || t.title_en || '', onclick:() => selectTpl(t)},
+    el('span', {textContent:t.title_ja}), el('small', {textContent:t.title_en || catLabel(t.category)}),
+    el('span', {}, el('span', {className:'badge', textContent:MODE_LABEL[t.mode]}),
+      t.merge ? el('span', {className:'badge', textContent:'重ねる'}) : null,
+      Object.keys(t.slots).length ? el('span', {className:'badge', textContent:'差し込み ' + Object.keys(t.slots).length}) : null))));
+  if (!list.length) $('#tplList').append(el('span', {className:'dim', textContent:tplTab === 'user' && !q ? 'まだありません（下の「マイテンプレート」から保存できます）' : '見つかりません'}));
+}
+function selectTpl(t) {
+  tplSel = t; renderTplList();
+  const pickers = Object.entries(t.slots).map(([name, s]) => {
+    const c = V.categories.find(c => c.id === s.cat);
+    const items = c ? c.items.filter(i => !s.group || i.group === s.group) : [];
+    const known = items.some(i => i.label === s.default);
+    const sel = el('select', {}, el('option', {value:'__none', textContent:'（入れない）'}), ...items.map(i => el('option', {value:i.label, textContent:i.label})), el('option', {value:'__free', textContent:'自由に書く…'}));
+    const inp = el('input', {placeholder:'英語で（例：navy blazer）', value:known ? '' : s.default, style:'flex:1;min-width:140px'});
+    sel.value = !s.default ? '__none' : known ? s.default : '__free';
+    const sync = () => { inp.hidden = sel.value !== '__free'; };
+    sel.onchange = sync; sync();
+    const lab = el('label', {}, el('span', {textContent:`${s.label_ja}`, title:`{${name}}`}), sel, inp);
+    lab.slotName = name;
+    lab.slotValue = () => sel.value === '__none' ? '' : sel.value === '__free' ? inp.value : sel.value;
+    return lab;
+  });
+  const how = t.merge && tplUsable(t, mode) ? `今の選択に重ねます（${[...new Set(tplCats(t))].map(vcatLabel).join('・')} だけ入れ替え）`
+    : t.mode !== mode ? `${MODE_LABEL[t.mode]} に切り替えて、選択を置き換えます` : '今の選択を置き換えます';
+  const box = $('#tplApply'); box.hidden = false;
+  box.replaceChildren(...[el('div', {className:'row'}, el('b', {textContent:t.title_ja}), el('span', {className:'dim', textContent:how})),
+    ...pickers, t.note_ja ? el('div', {className:'dim', textContent:t.note_ja}) : null,
+    el('div', {className:'row'},
+      el('button', {className:'on', textContent:'この内容で読み込む', onclick:() => applyTpl(t, pickers)}),
+      el('button', {textContent:'やめる', onclick:() => { tplSel = null; box.hidden = true; renderTplList(); }}),
+      t.category === 'user' ? el('button', {textContent:'名前を変える', onclick:() => renameTpl(t)}) : null,
+      t.category === 'user' ? el('button', {textContent:'削除', onclick:() => deleteTpl(t)}) : null)].filter(Boolean));
+}
+async function applyTpl(t, pickers) {
+  const values = Object.fromEntries(pickers.map(p => [p.slotName, p.slotValue()]));
+  try {
+    const r = await api('/api/templates/apply', {id:t.id, values, current:state()});
+    if (r.merged) { S[r.mode] = {...fresh(r.mode), ...r.state, chips:r.state.chips.map(c => ({...c}))}; render(); }
+    else { load({mode:r.mode, ...r.state}); }
+    applySettings(r.settings);
+    toast(r.merged ? 'テンプレートを重ねました' : 'テンプレートを読み込みました');
+    if (r.merged && manual('pos')) flash('手で編集中の肯定欄は変えていません（「ボタンの内容で作り直す」で反映されます）');
+  } catch (e) { toast(e.message, true); }
+}
+async function renameTpl(t) {
+  const name = prompt('新しい名前', t.title_ja);
+  if (!name || !name.trim()) return;
+  try { await loadTemplates(await api('/api/templates/rename', {id:t.id, title:name.trim()})); if (tplSel) selectTpl(tplSel); toast('名前を変えました'); } catch (e) { toast(e.message, true); }
+}
+async function deleteTpl(t) {
+  if (!confirm(`テンプレート「${t.title_ja}」を削除しますか？（元に戻せません。先に「書き出す」で保存できます）`)) return;
+  try { tplSel = null; await loadTemplates(await api('/api/templates/delete', {id:t.id})); toast('削除しました'); } catch (e) { toast(e.message, true); }
+}
+function renderSlotCats() {
+  const cs = [...new Set(cur().chips.map(c => c.cat))].filter(c => c !== 'quality' && c !== 'free');
+  $('#tplSlotCats').replaceChildren(...(cs.length ? ['差し込み口にする（読み込む時に選び直せる）:', ...cs.map(c => el('label', {},
+    el('input', {type:'checkbox', checked:slotPick.has(c), onchange:e => e.target.checked ? slotPick.add(c) : slotPick.delete(c)}), ' ' + vcatLabel(c)))] : []));
+}
 
 async function init() {
   V = await api('/api/vocab');
@@ -407,11 +574,28 @@ async function init() {
   };
   $('#qualityLast').onchange = e => { cur().quality_last = e.target.checked; preview(); };
   $('#returnText').onchange = e => { cur().return_text = e.target.checked; preview(); };
-  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
-    await navigator.clipboard.writeText(box(b.dataset.copy).value);
-    b.textContent = 'コピーしました'; setTimeout(() => b.textContent = 'コピー', 1200);
-    api('/api/history', state()).then(history).catch(() => {});
-  });
+  $('#copyPos').onclick = () => copyBuilt('pos');
+  $('#copyNeg').onclick = () => copyBuilt('neg');
+  $('#copyBoth').onclick = () => copyBuilt('both');
+  $('#tplSearch').oninput = renderTplList;
+  $('#tplModeOnly').onchange = renderTplList;
+  $('#tplSave').onclick = async () => {
+    const title = $('#tplName').value.trim();
+    if (!title) { toast('名前を入れてください', true); return; }
+    try {
+      const r = await api('/api/templates/save', {title, state:state(), settings:settingsNow(), slot_cats:[...slotPick].filter(c => cur().chips.some(x => x.cat === c))});
+      tplTab = 'user'; await loadTemplates(r); $('#tplName').value = ''; toast('テンプレートとして保存しました');
+    } catch (e) { toast(e.message, true); }
+  };
+  $('#tplExport').onclick = () => el('a', {href:'/api/templates/export', download:'prompt-builder-templates.json'}).click();
+  $('#tplImportBtn').onclick = () => $('#tplImport').click();
+  $('#tplImport').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (f.size > 256 * 1024) { toast('ファイルが大きすぎます（256 KB まで）', true); return; }
+    try { const r = await api('/api/templates/import', f, true); tplTab = 'user'; await loadTemplates(r); toast(`${r.imported} 個のテンプレートを読み込みました`); }
+    catch (x) { toast('読み込めません: ' + x.message, true); }
+  };
   $('#upload').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { useImage((await api('/api/upload', f, true)).image, mode); } catch (x) { fail(x); } e.target.value = ''; };
   $('#useLast').onclick = () => { const g = galleryItems.find(g => !g.files[0].endsWith('.mp4')); if (g) useImage('output:' + g.files[0], mode); else alert('まだ作った絵がありません'); };
   $('#noImage').onclick = () => { image = null; render(); };
@@ -442,6 +626,7 @@ async function init() {
   $('#presetLoad').onclick = () => { const p = presets[$('#presetList').value]; if (p) load(p); };
   $('#presetDel').onclick = () => { const n = $('#presetList').value; if (n && confirm(`プリセット「${n}」を削除しますか？`)) api('/api/presets', {name:n, delete:true}).then(showPresets); };
   $('#histLoad').onclick = () => { const h = hist[$('#history').value]; if (h) load(h.state); };
+  await loadTemplates();
   setMode('anima');
   showPresets(await api('/api/presets'));
   await history(); await gallery(); await poll();

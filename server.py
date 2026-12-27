@@ -4,6 +4,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import prompt as P
+import templates as T
 if sys.stdout:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -23,6 +24,7 @@ QUEUE_NAME = _arg('--queue-name') or CFG['gpu_lease'].get('name') or 'prompt-bui
 TURN = [sys.executable, '-I', os.path.join(C.ROOT, 'gpu_turn.py'), '--queue-name', QUEUE_NAME]
 PRESETS = os.path.join(C.STATE, 'presets.json')
 HISTORY = os.path.join(C.STATE, 'history.json')
+USER_TEMPLATES = os.path.join(C.STATE, 'templates.json')      # 自分のテンプレート（公開しない）
 # 既定値と範囲： mode -> (幅, 高さ, steps, cfg)
 DEFAULTS = {'anima': (832, 1216, 28, 5.5), 'klein': (832, 1216, 4, 1.0), 'wan': (512, 896, 20, 5.0)}
 
@@ -176,6 +178,63 @@ def preset(req):
         return all_
 
 
+def copy_text(req):
+    """コピー用：ComfyUI に送るのと同じ文（サーバーで組み立てた後）と、整えた設定。"""
+    state = dict(req.get('state') or {})
+    mode = state.get('mode')
+    if mode not in DEFAULTS:
+        raise P.Blocked('モードが不正です')
+    built = P.build(state, vocab())
+    settings = clean_settings(mode, req.get('settings') or {})
+    seed = clamp(req.get('seed'), -1, 2**53, -1)
+    return {'mode': mode, 'positive': built['positive'], 'negative': built['negative'], 'settings': settings, 'seed': seed,
+            'text': format_copy(mode, built['positive'], built['negative'], settings, seed)}
+
+
+def format_copy(mode, positive, negative, settings, seed):
+    lines = [f'Positive: {positive}', f'Negative: {negative}']
+    if mode == 'wan':
+        s = settings or {}
+        lines.append(f'Settings: {s.get("width")}x{s.get("height")}, {s.get("length")} frames, {s.get("steps")} steps, '
+                     f'CFG {float(s.get("cfg") or 0):g}, seed {seed if seed is not None and seed >= 0 else "random"}'
+                     + (', ping-pong' if s.get('pingpong') else ''))
+    return '\n'.join(lines)
+
+
+def templates_list():
+    v = vocab()
+    builtin, errors = T.load_builtin(v)
+    user = []
+    for t in T.load_user(USER_TEMPLATES):
+        try:
+            user.append(T.validate(t, v))
+        except P.Blocked as e:
+            errors.append(f'{t.get("title_ja", "?")}: {e}')
+    return {'categories': T.CATEGORIES, 'builtin': builtin, 'user': user, 'errors': errors}
+
+
+def templates_post(path, req, body):
+    v = vocab()
+    with LOCK:
+        if path == '/api/templates/apply':
+            t = T.find(str(req.get('id') or ''), v, USER_TEMPLATES)
+            cur = req.get('current') if isinstance(req.get('current'), dict) else None
+            return T.apply(t, req.get('values') or {}, v, cur)
+        if path == '/api/templates/save':
+            t = T.from_ui(req.get('title'), req.get('state'), req.get('settings'), req.get('slot_cats') or [], v)
+            T.save_user(USER_TEMPLATES, t, v)
+        elif path == '/api/templates/rename':
+            T.rename_user(USER_TEMPLATES, str(req.get('id') or ''), req.get('title'))
+        elif path == '/api/templates/delete':
+            T.delete_user(USER_TEMPLATES, str(req.get('id') or ''))
+        elif path == '/api/templates/import':
+            _, n = T.import_user(USER_TEMPLATES, body, v)
+            return {**templates_list(), 'imported': n}
+        else:
+            return None
+    return templates_list()
+
+
 class H(http.server.BaseHTTPRequestHandler):
     server_version = 'pb'
 
@@ -216,6 +275,12 @@ class H(http.server.BaseHTTPRequestHandler):
                 return self.send(200, C.read_json(PRESETS, {}))
             if u.path == '/api/history':
                 return self.send(200, C.read_json(HISTORY, [])[:60])
+            if u.path == '/api/templates':
+                return self.send(200, templates_list())
+            if u.path == '/api/templates/export':
+                data = json.dumps(T.export_user(USER_TEMPLATES), ensure_ascii=False, indent=1).encode()
+                return self.send(200, data, 'application/json; charset=utf-8',
+                                 [('Content-Disposition', 'attachment; filename="prompt-builder-templates.json"')])
             if u.path == '/api/gpu':      # 読むだけ
                 r = subprocess.run(TURN + ['--status'],
                                    capture_output=True, text=True, encoding='utf-8', timeout=120, creationflags=NOWIN)
@@ -256,6 +321,8 @@ class H(http.server.BaseHTTPRequestHandler):
             path = urlparse(self.path).path
             if path == '/api/upload':
                 return self.send(200, save_upload(body))
+            if path == '/api/templates/import':
+                return self.send(200, templates_post(path, {}, body))
             req = json.loads(body or b'{}')
             if path == '/api/preview':
                 return self.send(200, P.build(req, vocab()))
@@ -275,6 +342,12 @@ class H(http.server.BaseHTTPRequestHandler):
                 return self.send(200, {'ok': True, **cancel({})})
             if path == '/api/presets':
                 return self.send(200, preset(req))
+            if path == '/api/copy-text':
+                return self.send(200, copy_text(req))
+            if path.startswith('/api/templates/'):
+                r = templates_post(path, req, body)
+                if r is not None:
+                    return self.send(200, r)
             return self.send(404, {'error': 'not found'})
         except P.Blocked as e:
             return self.send(400, {'error': str(e)})

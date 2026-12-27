@@ -136,6 +136,49 @@ ComfyUI-GGUF は `ComfyUI/custom_nodes/` に入れ、その `requirements.txt`�
 - 「自由に書く」には長い文をそのまま貼れます。Animagine のタグ列は「ボタン（チップ）に分ける」で並べ替えや強さの調整ができます。
 - プリセット・履歴・「この設定をもう一度」は手で書いた文も残します。
 
+### できたプロンプトをコピーする
+「できたプロンプト」の上の 3 つのボタンで、生成に実際に使う文をそのままコピーできます（ほかの画像生成ツールに貼る時など）。
+
+![コピーのボタン](docs/images/ui-copy.png)
+
+- 「ポジティブをコピー」「ネガティブをコピー」：サーバーで組み立てた後の文（大人の指定と年齢の否定語を足した後）。ComfyUI に送る文と同じです。
+- 「両方コピー」：次の形のふつうの文字列。動画（Wan）は設定の行もつきます。
+  ```
+  Positive: masterpiece, high score, ..., 1girl, solo, adult, mature female, ...
+  Negative: lowres, bad anatomy, ..., child, loli, shota, young, ...
+  Settings: 512x896, 49 frames, 20 steps, CFG 5, seed random
+  ```
+- ギャラリーの各作品の「プロンプトをコピー」は、その作品に使った文（保存した `.json` の中身）を同じ形でコピーします。
+- コピーできると「コピーしました」と出ます。`navigator.clipboard` が使えないブラウザでは、隠した入力欄からのコピーに切り替えます。
+
+### テンプレート
+画面の状態（モード・選んだボタン・自由入力・否定・生成の設定）をテンプレートとして呼び出せます。組み込みで 66 種類あります。
+
+![テンプレートの画面](docs/images/ui-templates.png)
+
+| 種類 | 数 | 中身 |
+|---|---|---|
+| 人物の場面 | 27 | 仕事・季節・趣味・街・旅（上の例の 16 場面を含む：オフィス、バリスタ、着物と桜、山歩き、シェフ、ステージ、雪の街、雨と傘、アトリエ、ゲームの机、研究室、花屋、木工、川べり、温室、湖畔のキャンプ ほか） |
+| 衣装 | 11 | オフィスカジュアル、仕事の制服（コンシェルジュ・カフェ・白衣）、和装、スポーツ、冬服、フォーマル など |
+| 構図 | 7 | バストアップ、全身、横顔、見上げ、俯瞰、顔アップ、引き |
+| 光と時間 | 7 | 夕方、夜の街、雨、逆光、朝、木漏れ日、映画風 |
+| 画風 | 6 | アニメ塗り、水彩風、3DCG風（klein 向け）、厚塗り、90年代アニメ、絵本風 |
+| 動画 | 8 | Wan のしぐさとカメラ：うなずく、手を振る、振り向く、親指を立てる、ゆっくり寄る、ループ など |
+
+人物はすべて架空の大人です。実在の人物・既存のキャラクター・ブランドは入っていません。
+
+使い方：
+1. 上のタブで種類を選ぶか、検索欄に語を入れる（日本語・英語・タグ名で探せます）。「今のモードで使えるものだけ」で絞れます。
+2. テンプレートを押すと、差し込み口（例：服・表情・髪の色・カメラ）が出ます。ボタンの一覧から選ぶか「自由に書く…」で英語を書きます。「（入れない）」も選べます。
+3. 「この内容で読み込む」。読み込んだ後も、ボタン・自由入力・否定・設定は全部ふつうに変えられます。
+
+- 「人物の場面」は今の選択を**置き換え**ます。衣装・構図・光・画風・動画は今の選択に**重ね**ます（同じ種類のボタンだけ入れ替え、ほかはそのまま）。重ねられないモードの時は、テンプレートのモードに切り替えます。
+- 「マイテンプレート」：名前を入れて「今の状態をテンプレートとして保存」。チェックしたカテゴリのボタンは差し込み口になり、読み込む時に選び直せます。名前の変更・削除もここでできます。保存先は `state/templates.json`（公開しないフォルダ）。
+- 「書き出す（JSON）」「読み込む（JSON）」で、ほかの PC や人とテンプレートをやりとりできます。読み込む時は、形式（知らない項目は不可）・大きさ（256 KB まで）・下の「安全のための決まり」を確かめ、1 つでもだめなら全部断ります。
+- 組み込みのテンプレートは `templates/builtin.json` にあります（`mode`・`category`・`title_ja`・`title_en`・`state`・`settings`・`slots`）。足した時は `python -m unittest discover -s tests` で確かめられます。
+
+テンプレートは画面の状態を作るだけで、プロンプトは毎回ボタンと同じ組み立て（`prompt.py`）を通ります。テンプレートから安全の決まりを外すことはできません。
+
 ### 出力
 `outputs/<日付>/` に画像／動画と、同じ名前の `.json`（プロンプト・否定・設定・seed・モデル）。プリセットと履歴は `state/`、ログは `state/logs/`。
 
@@ -183,6 +226,7 @@ python -I server.py --queue-name my-pb
 - 子ども・若く見える人物を避ける否定語（`child, loli, shota, young, …, underage, aged down`）が否定文に必ず入ります。大人の指定を打ち消す語（`adult`・`mature` など）は否定文から外します。
 - 子ども・学生服・20 歳未満の年齢・露骨な性の言葉は、ボタン・自由入力・貼り付け・`vocab.json` のどこから来ても拒否し、理由を出して生成しません。
 - サーバーが足した語・外した語は画面に出ます。
+- テンプレート（組み込み・自分で保存したもの・読み込んだもの）も同じ組み立てと確認を通ります。使えない言葉が入ったテンプレートは保存も読み込みもできません。
 - 「露出を避ける」否定（`nsfw, nude, underwear`）は定型のボタンで、外せます。
 - 実在の人物の写真や、大人でない人物の画像を参照画像・最初のコマに使わないでください。
 
@@ -213,7 +257,7 @@ A local web UI for building image/video prompts with buttons plus free text, and
 The UI text is Japanese only.
 
 ### Screenshots and examples
-See [スクリーンショット](#スクリーンショット) and [例 / Examples](#例--examples) above: the Animagine and klein screens with the prompt being built, the gallery, and a 4×4 grid of images generated with this tool (mode and model listed per image).
+See [スクリーンショット](#スクリーンショット) and [例 / Examples](#例--examples) above: the Animagine and klein screens with the prompt being built, the gallery, the template panel, and a 4×4 grid of images generated with this tool (mode and model listed per image).
 
 ### Requirements
 - NVIDIA GPU with 8 GB+ VRAM and `nvidia-smi`
@@ -234,6 +278,27 @@ Model weights are **not** included. Download them from the official pages listed
 ### Usage
 Run `start.bat` (or `python -I server.py --open`) and open http://127.0.0.1:8765/ (localhost only). Pick a mode, click buttons or type, then "生成する" (generate). Outputs go to `outputs/<date>/` with a JSON sidecar (prompt, negative, settings, seed, model). Add words in `vocab.json`.
 
+### Copy as text
+Three buttons above the built prompt copy exactly the text that is sent to ComfyUI (after the server-side build, including the enforced adult wording and age negatives): **ポジティブをコピー** (positive), **ネガティブをコピー** (negative) and **両方コピー** (both), which gives plain text:
+```
+Positive: ...
+Negative: ...
+Settings: 512x896, 49 frames, 20 steps, CFG 5, seed random   (Wan only)
+```
+Each gallery item has **プロンプトをコピー**, which copies the prompt saved with that image or video in the same format. A small "コピーしました" toast confirms the copy; if `navigator.clipboard` is unavailable, a hidden textarea with `execCommand('copy')` is used. See the [screenshot](docs/images/ui-copy.png).
+
+### Templates
+A template is a saved UI state: mode, chosen buttons, free text, negatives and settings, optionally with named slots (e.g. outfit, expression, hair color, camera) that you fill from a dropdown of vocabulary buttons or free text when applying it.
+
+![Template panel](docs/images/ui-templates.png)
+
+- **66 built-in templates** in `templates/builtin.json` (each has `mode`, `category`, `title_ja`, `title_en`): scenes 27 (work, seasons, hobbies, town, travel — including the 16 example scenes above), outfits 11, composition 7, light and time 7, art style 6 (including a 3D CG look for klein), video 8 (Wan gestures and camera moves: nod, wave, look back, thumbs up, slow push-in, loop…). All people are fictional adults; no real people, existing characters or brands.
+- Category tabs, search (Japanese, English or tag names) and a "usable in the current mode" filter. Click a template, pick the slot values, then **この内容で読み込む** (apply). Everything stays editable afterwards.
+- Scene templates replace the current selection; outfit, composition, light, style and video templates are layered on top (only buttons of the same category are swapped). If a template cannot be layered onto the current mode, the app switches to the template's mode.
+- **My templates**: **今の状態をテンプレートとして保存** saves the current state (checked categories become slots); rename and delete are available. They are stored in `state/templates.json` (gitignored).
+- Export / import as JSON. Imports are checked for format (unknown fields are rejected), size (256 KB max) and the safety rules below; if any template fails, nothing is imported.
+- Templates only produce UI state; every prompt still goes through the same build in `prompt.py`, so a template can never bypass the safety rules.
+
 ### Sharing one GPU between several tools / agents
 By default (`"gpu_lease": {"mode": "none"}`) the app only runs its own local queue, after checking VRAM use, temperature, free memory and disk space.
 Set `"mode": "file"` to share one GPU with other tools, scripts or agents through two plain files (any language can follow the protocol; see the top of `lease.py`):
@@ -250,6 +315,7 @@ These rules are a feature: on by default, in the code (`prompt.py`), and **not**
 - Age negatives (`child, loli, shota, young, …, underage, aged down`) are always added; words that would negate "adult" are removed from the negative prompt.
 - Words about children, school uniforms, ages under 20, and explicit sexual content are rejected from every source (buttons, free text, pasted text, `vocab.json`); the server explains why and does not generate.
 - Everything the server added or removed is shown in the UI.
+- Templates (built-in, saved or imported) go through the same build and checks; a template with blocked words cannot be saved or imported.
 - Do not use photos of real people or images of minors as reference images or first frames.
 
 ### Limitations
