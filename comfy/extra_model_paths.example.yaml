@@ -1,0 +1,11 @@
+# モデルが ComfyUI の models フォルダ以外にある時だけ使う（ComfyUI の extra_model_paths.yaml と同じ書き方）。
+# 使う時は comfy/extra_model_paths.yaml にコピーして直し、config.json の profiles.*.model_paths に
+# "comfy/extra_model_paths.yaml" と書く。相対パスは ComfyUI 側の決まりで解釈されるので、base_path は絶対パスが確実。
+#
+# Only needed when your model files live outside ComfyUI's own models folder.
+my_models:
+  base_path: /path/to/your/models/
+  checkpoints: checkpoints/
+  diffusion_models: diffusion_models/
+  text_encoders: text_encoders/
+  vae: vae/

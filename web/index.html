@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プロンプトビルダー</title>
+<style>
+:root{--bg:#14161b;--panel:#1d2028;--line:#333846;--fg:#e8e9ee;--dim:#9aa0b0;--acc:#6cc7b8;--warn:#e0a458}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Yu Gothic UI","Meiryo",sans-serif}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#10231f;border-color:var(--acc)}
+button.big{font-size:16px;font-weight:bold;padding:8px 24px;background:var(--acc);color:#10231f}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:12px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h3{flex-wrap:wrap}.items button{max-width:100%}.row select{max-width:100%}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+h3{margin:0 0 6px;font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
+h3 button{font-size:12px;padding:0 8px}
+.items{display:flex;flex-wrap:wrap;gap:5px}
+.items button{padding:2px 9px}
+.badge{font-size:10px;background:#2c4a63;color:#cde6ff;border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.weak .badge{background:#5a4326;color:#ffe0ad}
+button.on .badge{background:#10231f;color:#cdeee8}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--acc);border-radius:14px;padding:1px 8px;margin:2px;cursor:grab;background:#1f3330}
+.chip button{border:0;background:none;padding:0 3px}
+.chip.over{border-style:dashed;border-color:var(--warn)}
+textarea{width:100%;resize:vertical}
+pre{white-space:pre-wrap;word-break:break-word;background:#101217;border:1px solid var(--line);border-radius:6px;padding:8px;margin:4px 0;font:13px/1.45 Consolas,monospace}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.row input[type=number]{width:90px}
+.badge2{font-size:11px;background:var(--warn);color:#241a08;border-radius:4px;padding:0 6px}
+textarea.prompt{min-height:110px;background:#101217;font:13px/1.45 Consolas,monospace}
+textarea.prompt.edited{border-color:var(--warn)}
+.items input{width:130px;padding:1px 8px;font-size:12px}
+.dim{color:var(--dim);font-size:12px}.err{color:#ff9d9d}.warn{color:var(--warn)}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.card{border:1px solid var(--line);border-radius:6px;padding:4px}
+.card img,.card video{width:100%;height:220px;object-fit:contain;background:#000}
+.card button{font-size:12px;padding:1px 6px}
+#thumb img{max-height:140px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <button data-mode="anima">絵（Animagine タグ）</button>
+  <button data-mode="klein">絵（FLUX klein 文章・参照画像）</button>
+  <button data-mode="wan">動画（Wan2.2 動き）</button>
+  <span id="status" class="dim" style="margin-left:auto"></span>
+</header>
+<main>
+<div id="left">
+  <section>
+    <h3>人物（大人のみ）</h3>
+    <div class="items" id="subject"></div>
+    <div class="items" id="age" style="margin-top:6px"></div>
+  </section>
+  <div id="cats"></div>
+</div>
+<div id="right">
+  <section>
+    <h3>選んだもの（ドラッグで並べ替え） <button id="clear">全部外す</button></h3>
+    <div id="chips"></div>
+    <div class="row"><input id="free" placeholder="自由に追加（英語。カンマで複数）" style="flex:1"><button id="addFree">追加</button></div>
+  </section>
+  <section>
+    <h3>自由に書く（下書き・貼り付け）</h3>
+    <textarea id="scratch" rows="5" placeholder="長い文や、よそからコピーしたプロンプトをそのまま貼れます。下のボタンを押すまで生成には使いません。"></textarea>
+    <div class="row"><button id="scratchSet">この文を肯定欄にする</button><button id="scratchAdd">肯定欄に差し込む</button><button id="scratchNeg">否定欄にする</button><button id="scratchParse">タグ列をボタン（チップ）に分ける</button></div>
+  </section>
+  <section>
+    <h3>否定プロンプト</h3>
+    <div class="items" id="neg"></div>
+    <div class="row"><input id="negFree" placeholder="自由な否定語（カンマ区切り）" style="flex:1"></div>
+    <div class="dim" id="negNote"></div>
+  </section>
+  <section>
+    <h3>できたプロンプト</h3>
+    <div id="err" class="err"></div>
+    <div class="row"><b>肯定</b><button data-copy="pos">コピー</button><span class="badge2" id="posBadge" hidden>手で編集中</span><button id="posReset" hidden>ボタンの内容で作り直す</button><label id="qlWrap"><input type="checkbox" id="qualityLast"> 品質タグを末尾に</label></div>
+    <div id="posWrap"></div>
+    <div class="row"><b>否定</b><button data-copy="neg">コピー</button><span class="badge2" id="negBadge" hidden>手で編集中</span><button id="negReset" hidden>ボタンの内容で作り直す</button></div>
+    <div id="negWrap"></div>
+    <div class="dim">直接書き換えられます。書き換えた後は、ボタンはカーソル位置（触っていなければ末尾）に語を足します。</div>
+    <div id="added" class="warn"></div>
+    <details><summary class="dim">生成に実際に使う文</summary><pre id="finalPos"></pre><pre id="finalNeg"></pre></details>
+  </section>
+  <section id="imageBox">
+    <h3 id="imageTitle">元の画像</h3>
+    <div class="row"><input type="file" id="upload" accept="image/png,image/jpeg,image/webp"><button id="useLast">最後に作った絵を使う</button><button id="noImage">外す</button></div>
+    <div id="thumb"></div>
+    <div class="dim">実在の人の写真や、大人でない人物の画像は使わないでください。</div>
+  </section>
+  <section>
+    <h3>生成の設定 <button id="resetSet">既定に戻す</button></h3>
+    <div class="row">サイズ <select id="size"></select> 枚数 <input type="number" id="count" min="1" max="8" value="1"></div>
+    <div class="row">steps <input type="number" id="steps" min="1" max="50"> <span id="cfgWrap">CFG <input type="number" id="cfg" step="0.5" min="1" max="12"></span> seed <input type="number" id="seed" value="-1" title="-1 は毎回ランダム"></div>
+    <div class="row" id="wanRow">コマ数 <select id="length"><option value="49">49（約2秒）</option><option value="73">73（約3秒）</option></select>
+      <label><input type="checkbox" id="returnText"> 最初の姿勢に戻る文を足す</label><label><input type="checkbox" id="pingpong"> 往復（ピンポン）版も保存</label></div>
+    <div class="row"><button class="big" id="go">生成する</button><button id="keep">履歴に残すだけ</button></div>
+  </section>
+  <section>
+    <h3>順番待ち <button id="cancelAll">待ちを全部取り消す</button><button id="stopAfter">今の 1 本で終える</button><button id="gpuCheck">GPU の状況を見る</button></h3>
+    <div id="jobs"></div>
+    <div id="gpuInfo" class="dim"></div>
+  </section>
+  <section>
+    <h3>プリセット</h3>
+    <div class="row"><input id="presetName" placeholder="名前"><button id="presetSave">今の選択を保存</button></div>
+    <div class="row"><select id="presetList"></select><button id="presetLoad">読み込む</button><button id="presetDel">削除</button></div>
+  </section>
+  <section>
+    <h3>履歴</h3>
+    <div class="row"><select id="history" style="flex:1;min-width:0"></select><button id="histLoad">読み込む</button></div>
+  </section>
+</div>
+</main>
+<section style="margin:0 12px 24px">
+  <h3>ギャラリー</h3>
+  <div id="gallery"></div>
+</section>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const SUBJECTS = [['f','女性'],['m','男性'],['ff','女性 2 人'],['mm','男性 2 人'],['fm','女性と男性']];
+const AGES = [['','指定なし（大人）'],['20s','20代'],['30s','30代'],['40s','40代'],['50s','50代'],['60s','60代']];
+const SIZES = {
+  anima: [[832,1216],[720,1280],[896,1152],[1024,1024],[1216,832],[1280,720]],
+  klein: [[832,1216],[720,1280],[1024,1024],[1216,832]],
+  wan: [[512,896],[640,640],[896,512],[832,576]]
+};
+const DEF = {anima:{steps:28,cfg:5.5}, klein:{steps:4,cfg:1}, wan:{steps:20,cfg:5}};
+let V = {categories:[],negative_presets:[]};
+let mode = 'anima';
+const S = {};           // モードごとの選択
+let image = null;
+let drag = null;
+const fresh = m => ({subject:'f', age:'', chips:[], neg_presets:V.negative_presets.filter(p => p.default && p.modes.includes(m)).map(p => p.id), neg_free:'', quality_last:false, return_text:false, manual_pos:null, manual_neg:null, scratch:''});
+const cur = () => S[mode];
+const state = () => ({mode, ...cur(), has_ref: mode === 'klein' && !!image});
+const api = async (url, body, raw) => {
+  const r = await fetch(url, body === undefined ? {} : {method:'POST', headers:{'X-PB':'1'}, body: raw ? body : JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+};
+const BOX = {pos:{}, neg:{}};
+const box = (k, m = mode) => BOX[k][m];
+const MANUAL = {pos:'manual_pos', neg:'manual_neg'};
+const manual = k => cur()[MANUAL[k]] !== null;
+const flash = t => { $('#added').textContent = t; };
+// ブラウザの入力として差し込む（Ctrl+Z で戻せる）
+function insertText(k, text) {
+  const ta = box(k), y = window.scrollY, v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+  const before = v.slice(0, a), after = v.slice(b);
+  const pre = !before.trim() ? '' : /[,、(.!?。]$/.test(before) ? ' ' : /[,、(.!?。\s]\s$/.test(before) ? '' : ', ';
+  const post = after.trim() && !/^\s*[,、.)]/.test(after) ? ', ' : '';
+  const s = pre + text + post;
+  ta.focus({preventScroll:true}); ta.setSelectionRange(a, b);
+  if (!document.execCommand('insertText', false, s)) { ta.setRangeText(s, a, b, 'end'); ta.dispatchEvent(new Event('input')); }
+  window.scrollTo(0, y);
+}
+const token = it => mode === 'anima' ? it.tag : (it.en || it.tag).replace('{p}', /m/.test(cur().subject) && cur().subject !== 'fm' ? 'his' : cur().subject === 'f' ? 'her' : 'their').replace('__hair__', 'hair').replace('__breeze__', 'a gentle breeze moves the hair and clothes');
+const insertPicked = it => { if (manual('pos')) insertText('pos', token(it)); };
+const cats = () => V.categories.filter(c => c.modes.includes(mode));
+const catOrder = id => { const i = cats().findIndex(c => c.id === id); return i < 0 ? 999 : i; };
+const has = (cat, it) => cur().chips.findIndex(c => c.cat === cat && c.tag === it.tag && c.label === it.label);
+// 同じカテゴリ内で 1 つだけ選ぶもの（組がある時は組ごと）
+const SINGLE = ['framing:','height:','place:','light:','camera:','vframing:','vplace:','vexpr:','hair:color','eyes:color','eyes:shape','pose:body','quality:'];
+function add(cat, it) {
+  const key = cat + ':' + (it.group || '');
+  let chips = cur().chips;
+  if (SINGLE.includes(key)) chips = chips.filter(c => !(c.cat === cat && (c.group || '') === (it.group || '')));
+  const chip = {cat, label:it.label, tag:it.tag, en:it.en, group:it.group, w:1};
+  let at = chips.findIndex(c => catOrder(c.cat) > catOrder(cat));
+  if (at < 0) at = chips.length;
+  chips.splice(at, 0, chip);
+  cur().chips = chips;
+}
+function toggle(cat, it) {
+  const i = has(cat, it);
+  if (i >= 0) { cur().chips.splice(i, 1); render(); if (manual('pos')) flash('手で編集中の本文は変えていません（要らない語は欄から消してください）'); return; }
+  add(cat, it); render(); insertPicked(it);
+}
+function addCustom(cat, value) {
+  const added = value.split(/[,、]+/).map(x => x.trim()).filter(Boolean).map(t => ({cat, label:t, tag:t, en:t, w:1}));
+  for (const c of added) {
+    let at = cat === 'free' ? -1 : cur().chips.findIndex(x => catOrder(x.cat) > catOrder(cat));
+    cur().chips.splice(at < 0 ? cur().chips.length : at, 0, c);
+  }
+  render();
+  added.forEach(insertPicked);
+}
+function freeInput(cat) {
+  const i = el('input', {placeholder:'自由に追加'});
+  i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && i.value.trim()) { const v = i.value; addCustom(cat, v); } };
+  return i;
+}
+function random(c) {
+  cur().chips = cur().chips.filter(x => x.cat !== c.id);
+  const pool = c.items.filter(i => !i.weak);
+  const groups = [...new Set(pool.map(i => i.group || ''))];
+  // 髪と目は色（と形）を 1 つずつ。ほかはカテゴリから 1 つ
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const list = c.id === 'hair' ? groups.map(g => pick(pool.filter(i => (i.group || '') === g)))
+    : c.id === 'eyes' ? [pick(pool.filter(i => i.group === 'color')) || pick(pool)] : [pick(pool)];
+  list.filter(Boolean).forEach(i => add(c.id, i));
+  render();
+  list.filter(Boolean).forEach(insertPicked);
+}
+function renderCats() {
+  $('#cats').replaceChildren(...cats().map(c => el('section', {},
+    el('h3', {}, c.label, el('button', {textContent:'ランダム', onclick:() => random(c)})),
+    el('div', {className:'items'}, ...c.items.map(it => el('button', {
+      className:(has(c.id, it) >= 0 ? 'on ' : '') + (it.weak ? 'weak' : ''),
+      title:[it.tag, it.note].filter(Boolean).join('\n'), onclick:() => toggle(c.id, it)},
+      it.label, (it.badge || it.weak) ? el('span', {className:'badge', textContent:[it.weak ? '出にくい' : '', it.badge || ''].filter(Boolean).join(' ')}) : null)), freeInput(c.id)))));
+}
+function renderChips() {
+  const chips = cur().chips;
+  $('#chips').replaceChildren(...(chips.length ? chips.map((c, i) => {
+    const e = el('span', {className:'chip', draggable:true, title:c.tag}, c.label);
+    if (mode === 'anima') e.append(
+      el('button', {textContent:'−', title:'弱める', onclick:() => { c.w = Math.max(.5, Math.round((c.w - .1) * 10) / 10); render(); }}),
+      el('span', {className:'dim', textContent:c.w === 1 ? '' : c.w.toFixed(1)}),
+      el('button', {textContent:'＋', title:'強める', onclick:() => { c.w = Math.min(1.6, Math.round((c.w + .1) * 10) / 10); render(); }}));
+    e.append(el('button', {textContent:'×', onclick:() => { chips.splice(i, 1); render(); }}));
+    e.ondragstart = ev => { drag = i; ev.dataTransfer.setData('text/plain', String(i)); };
+    e.ondragover = ev => { ev.preventDefault(); e.classList.add('over'); };
+    e.ondragleave = () => e.classList.remove('over');
+    e.ondrop = ev => { ev.preventDefault(); if (drag === null) return; const [m] = chips.splice(drag, 1); chips.splice(i, 0, m); drag = null; render(); };
+    return e;
+  }) : [el('span', {className:'dim', textContent:'左のボタンを押すとここに並びます'})]));
+}
+let previewSeq = 0;
+function showAdded(r) {
+  const parts = [];
+  if (r.added_positive.length) parts.push('肯定に自動で追加: ' + r.added_positive.join(', '));
+  if (r.added_negative.length) parts.push('否定に自動で追加: ' + r.added_negative.join(', '));
+  if (r.removed_negative.length) parts.push('否定から外した語（大人の指定を打ち消すため）: ' + r.removed_negative.join(', '));
+  flash(parts.join(' ／ '));
+}
+function marks() {
+  for (const k of ['pos','neg']) {
+    $(`#${k}Badge`).hidden = $(`#${k}Reset`).hidden = !manual(k);
+    box(k).classList.toggle('edited', manual(k));
+  }
+}
+async function preview() {
+  const seq = ++previewSeq, m = mode;
+  marks();
+  try {
+    const r = await api('/api/preview', state());
+    if (seq !== previewSeq) return;
+    if (!manual('pos')) box('pos', m).value = r.positive;
+    if (!manual('neg')) box('neg', m).value = r.negative;
+    $('#finalPos').textContent = r.positive; $('#finalNeg').textContent = r.negative; showAdded(r);
+    $('#err').textContent = V.error || ''; $('#go').disabled = false;
+  } catch (e) {
+    if (seq !== previewSeq) return;
+    // 手で書いた欄は消さない
+    if (!manual('pos')) box('pos', m).value = '';
+    $('#finalPos').textContent = ''; $('#finalNeg').textContent = ''; flash('');
+    $('#err').textContent = e.message; $('#go').disabled = true;
+  }
+}
+function render() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  const s = cur();
+  const pill = (list, key) => list.map(([v, l]) => el('button', {textContent:l, className:s[key] === v ? 'on' : '', onclick:() => { s[key] = v; render(); }}));
+  $('#subject').replaceChildren(...pill(SUBJECTS, 'subject'));
+  $('#age').replaceChildren(...pill(AGES, 'age'));
+  renderCats(); renderChips();
+  for (const k of ['pos','neg']) {
+    for (const m of Object.keys(BOX[k])) BOX[k][m].hidden = m !== mode;
+    if (manual(k) && box(k).value !== s[MANUAL[k]]) box(k).value = s[MANUAL[k]];
+  }
+  $('#scratch').value = s.scratch || '';
+  $('#scratchParse').hidden = mode !== 'anima';
+  $('#neg').replaceChildren(...V.negative_presets.filter(p => p.modes.includes(mode)).map(p => el('button', {
+    textContent:p.label, title:p.text, className:s.neg_presets.includes(p.id) ? 'on' : '',
+    onclick:() => {
+      const on = !s.neg_presets.includes(p.id);
+      s.neg_presets = on ? [...s.neg_presets, p.id] : s.neg_presets.filter(x => x !== p.id); render();
+      if (manual('neg')) { if (on) insertText('neg', p.text); else flash('手で編集中の否定欄は変えていません'); }
+    }})));
+  $('#negFree').value = s.neg_free;
+  $('#negNote').textContent = mode === 'klein' ? 'klein は否定文を使わないモデルです（記録には残ります）。大人の指定は肯定文に必ず入ります。' : '子ども・若く見える人物を避ける否定語は必ず入ります（外せません）。';
+  $('#qlWrap').hidden = mode !== 'anima'; $('#qualityLast').checked = s.quality_last;
+  $('#imageBox').hidden = mode === 'anima';
+  $('#imageTitle').textContent = mode === 'wan' ? '最初のコマ（必須）' : '参照画像（あると「同じ人で別の場面」になる）';
+  $('#thumb').replaceChildren(...(image ? [el('img', {src:'/file/' + image.replace(':', '/')})] : []));
+  $('#wanRow').hidden = mode !== 'wan'; $('#cfgWrap').hidden = mode === 'klein'; $('#returnText').checked = s.return_text;
+  preview();
+}
+function settingsDefaults() {
+  $('#size').replaceChildren(...SIZES[mode].map(([w, h]) => el('option', {value:w + 'x' + h, textContent:`${w}×${h}` + (h / w > 1.7 ? '（9:16）' : w === h ? '（正方形）' : w > h ? '（横）' : '（縦）')})));
+  $('#steps').value = DEF[mode].steps; $('#cfg').value = DEF[mode].cfg; $('#count').value = 1; $('#count').max = mode === 'wan' ? 4 : 8;
+}
+function setMode(m) { mode = m; settingsDefaults(); render(); }
+function load(saved) {
+  const m = ['anima','klein','wan'].includes(saved.mode) ? saved.mode : mode;
+  const {mode:_, has_ref:__, ...rest} = saved;
+  S[m] = {...fresh(m), ...rest, chips:(rest.chips || []).map(c => ({...c}))};
+  setMode(m); window.scrollTo(0, 0);
+}
+function useImage(ref, m) { image = ref; if (m !== mode) setMode(m); else render(); window.scrollTo(0, 0); }
+
+const PHASE = {queued:'待機中', running:'生成中', done:'完了', failed:'失敗', canceled:'取り消し'};
+let lastDone = '';
+async function poll() {
+  try {
+    const s = await api('/api/status');
+    const w = s.worker;
+    let head = '';
+    if (s.running.length) head = `生成中（残り待ち ${s.queued.length}）`;
+    else if (s.queued.length) head = w.phase === 'waiting' && w.position ? `待機中（順番 ${w.position}）` : w.phase === 'running' ? '生成中（準備）' : '待機中';
+    $('#status').textContent = head || w.note || '順番待ちなし';
+    const row = j => el('div', {className:'row'}, el('b', {textContent:j.status === 'queued' && w.phase === 'waiting' && w.position ? `待機中（順番 ${w.position}）` : PHASE[j.status] || j.status}),
+      el('span', {className:'dim', textContent:`${j.mode} seed ${j.seed} ${j.positive.slice(0, 50)}…`, title:j.positive}),
+      j.status === 'queued' ? el('button', {textContent:'取り消す', onclick:() => api('/api/cancel', {id:j.id}).then(poll)}) : null,
+      j.error ? el('span', {className:'err', textContent:j.error}) : null);
+    const reasons = w.phase === 'waiting' && w.reasons?.length ? el('div', {className:'warn', textContent:'待っている理由: ' + w.reasons.join(' / ') + (w.dry ? '（ドライ実行：番は取りません）' : '')}) : null;
+    $('#jobs').replaceChildren(...[reasons, ...s.running.map(row), ...s.queued.map(row), ...s.done.slice(0, 5).map(row)].filter(Boolean));
+    const sig = s.done.map(j => j.id).join();
+    if (sig !== lastDone) { lastDone = sig; await gallery(); await history(); }
+  } catch (e) { $('#status').textContent = 'サーバーに届きません（サーバーの窓を閉じていませんか）'; }
+}
+let galleryItems = [];
+async function gallery() {
+  galleryItems = await api('/api/gallery');
+  $('#gallery').replaceChildren(...galleryItems.map(g => {
+    const f = g.files[0], url = '/file/output/' + f, video = f.endsWith('.mp4');
+    const media = video ? el('video', {src:url, controls:true, loop:true, muted:true, preload:'metadata'}) : el('img', {src:url, loading:'lazy', onclick:() => window.open(url)});
+    return el('div', {className:'card'}, media,
+      el('div', {className:'dim', textContent:`${g.mode} seed ${g.seed}`, title:g.positive}),
+      el('div', {className:'row'},
+        el('button', {textContent:'この設定をもう一度', onclick:() => again(g)}),
+        video ? null : el('button', {textContent:'この絵を動画に', onclick:() => useImage('output:' + f, 'wan')}),
+        video ? null : el('button', {textContent:'klein に', onclick:() => useImage('output:' + f, 'klein')})));
+  }));
+  if (!galleryItems.length) $('#gallery').textContent = 'まだありません';
+}
+function again(g) {
+  image = g.image || null;
+  load(g.ui_state);
+  const st = g.settings, v = st.width + 'x' + st.height;
+  if (![...$('#size').options].some(o => o.value === v)) $('#size').append(el('option', {value:v, textContent:v}));
+  $('#size').value = v; $('#steps').value = st.steps; $('#cfg').value = st.cfg; $('#seed').value = g.seed;
+  if (st.length) { $('#length').value = st.length; $('#pingpong').checked = !!st.pingpong; }
+}
+let hist = [], presets = {};
+async function history() {
+  hist = await api('/api/history');
+  $('#history').replaceChildren(...hist.map((h, i) => el('option', {value:i, textContent:`${h.at} [${h.mode}] ${h.positive.slice(0, 80)}`})));
+}
+function showPresets(p) { presets = p; $('#presetList').replaceChildren(...Object.keys(p).map(n => el('option', {value:n, textContent:`${n}（${p[n].mode}）`}))); }
+const fail = e => alert(e.message);
+
+async function init() {
+  V = await api('/api/vocab');
+  for (const m of ['anima','klein','wan']) S[m] = fresh(m);
+  for (const c of V.categories.filter(c => c.id === 'quality')) c.modes.forEach(m => { const it = c.items[0]; S[m].chips.push({cat:'quality', label:it.label, tag:it.tag, en:it.en, w:1}); });
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  $('#clear').onclick = () => { cur().chips = []; render(); };
+  const addFree = () => { const v = $('#free').value; $('#free').value = ''; addCustom('free', v); };
+  $('#addFree').onclick = addFree;
+  $('#free').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) addFree(); };
+  $('#negFree').oninput = e => { if (!manual('neg')) { cur().neg_free = e.target.value; preview(); } };
+  $('#negFree').onchange = e => { if (manual('neg') && e.target.value.trim()) { insertText('neg', e.target.value.trim()); e.target.value = ''; } };
+  for (const k of ['pos','neg']) {
+    for (const m of ['anima','klein','wan']) {
+      const ta = el('textarea', {className:'prompt', rows:k === 'pos' ? 6 : 4, maxLength:4000, hidden:true, spellcheck:false});
+      ta.oninput = () => { S[m][MANUAL[k]] = ta.value; preview(); };
+      BOX[k][m] = ta; $(`#${k}Wrap`).append(ta);
+    }
+    $(`#${k}Reset`).onclick = () => {
+      if (!confirm('手で書いた内容を消して、ボタンの内容で作り直しますか？')) return;
+      cur()[MANUAL[k]] = null; render();
+    };
+  }
+  $('#scratch').oninput = e => { cur().scratch = e.target.value; };
+  const scratch = () => $('#scratch').value.trim();
+  const replace = k => {
+    if (!scratch()) return;
+    const ta = box(k);
+    if (manual(k) && !confirm('手で書いた欄を置き換えますか？（Ctrl+Z で戻せます）')) return;
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    const text = scratch(), y = window.scrollY;
+    ta.focus({preventScroll:true});
+    if (!document.execCommand('insertText', false, text)) { ta.value = text; ta.dispatchEvent(new Event('input')); }
+    window.scrollTo(0, y);
+  };
+  $('#scratchSet').onclick = () => replace('pos');
+  $('#scratchNeg').onclick = () => replace('neg');
+  $('#scratchAdd').onclick = () => { if (scratch()) insertText('pos', scratch()); };
+  $('#scratchParse').onclick = async () => {
+    if (!scratch()) return;
+    try {
+      const r = await api('/api/parse', {text:scratch()});
+      if (!confirm(`今のボタンの選択を、貼り付けた ${r.chips.length} 個のタグに置き換えますか？（肯定欄の手書きは消えます）`)) return;
+      cur().chips = r.chips; if (r.subject) cur().subject = r.subject; cur().age = r.age; cur().manual_pos = null; render();
+    } catch (e) { fail(e); }
+  };
+  $('#qualityLast').onchange = e => { cur().quality_last = e.target.checked; preview(); };
+  $('#returnText').onchange = e => { cur().return_text = e.target.checked; preview(); };
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+    await navigator.clipboard.writeText(box(b.dataset.copy).value);
+    b.textContent = 'コピーしました'; setTimeout(() => b.textContent = 'コピー', 1200);
+    api('/api/history', state()).then(history).catch(() => {});
+  });
+  $('#upload').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { useImage((await api('/api/upload', f, true)).image, mode); } catch (x) { fail(x); } e.target.value = ''; };
+  $('#useLast').onclick = () => { const g = galleryItems.find(g => !g.files[0].endsWith('.mp4')); if (g) useImage('output:' + g.files[0], mode); else alert('まだ作った絵がありません'); };
+  $('#noImage').onclick = () => { image = null; render(); };
+  $('#resetSet').onclick = () => { settingsDefaults(); $('#seed').value = -1; };
+  $('#go').onclick = async () => {
+    const [width, height] = $('#size').value.split('x').map(Number);
+    $('#go').disabled = true;
+    try {
+      const r = await api('/api/generate', {state:state(), image:mode === 'anima' ? null : image, count:+$('#count').value, seed:+$('#seed').value,
+        settings:{width, height, steps:+$('#steps').value, cfg:+$('#cfg').value, length:+$('#length').value, pingpong:$('#pingpong').checked}});
+      showAdded(r);
+      await poll(); await history();
+    } catch (e) { fail(e); }
+    $('#go').disabled = false;
+  };
+  $('#keep').onclick = () => api('/api/history', state()).then(history).catch(fail);
+  $('#cancelAll').onclick = () => api('/api/cancel', {}).then(poll).catch(fail);
+  $('#stopAfter').onclick = () => api('/api/stop-after-current', {}).then(poll).catch(fail);
+  $('#gpuCheck').onclick = async () => {
+    $('#gpuInfo').textContent = '確認中…';
+    try {
+      const g = await api('/api/gpu');
+      const q = g.lease === 'file' ? `順番表: ${g.queue?.length ? g.queue.join(' → ') : '空'} ／ 今並ぶと ${g.pos} 番目 ／ ` : '';
+      $('#gpuInfo').textContent = q + (g.reasons.length ? g.reasons.join(' / ') : 'すぐ始められます');
+    } catch (e) { $('#gpuInfo').textContent = e.message; }
+  };
+  $('#presetSave').onclick = () => api('/api/presets', {name:$('#presetName').value, state:state()}).then(showPresets).catch(fail);
+  $('#presetLoad').onclick = () => { const p = presets[$('#presetList').value]; if (p) load(p); };
+  $('#presetDel').onclick = () => { const n = $('#presetList').value; if (n && confirm(`プリセット「${n}」を削除しますか？`)) api('/api/presets', {name:n, delete:true}).then(showPresets); };
+  $('#histLoad').onclick = () => { const h = hist[$('#history').value]; if (h) load(h.state); };
+  setMode('anima');
+  showPresets(await api('/api/presets'));
+  await history(); await gallery(); await poll();
+  setInterval(poll, 4000);
+}
+init().catch(fail);
+</script>
+</body>
+</html>

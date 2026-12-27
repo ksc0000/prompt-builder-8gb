@@ -1,0 +1,22 @@
+# 自分の設定・生成物・状態（公開しない）
+config.json
+comfy/extra_model_paths.yaml
+outputs/
+state/
+uploads/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak*
+
+# モデルの重み（絶対に入れない）
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin

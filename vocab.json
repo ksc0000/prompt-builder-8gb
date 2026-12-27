@@ -1,0 +1,1103 @@
+{
+ "categories": [
+  {
+   "id": "hair",
+   "label": "髪型・髪色",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "黒髪",
+     "tag": "black hair",
+     "en": "black hair",
+     "group": "color"
+    },
+    {
+     "label": "茶髪",
+     "tag": "brown hair",
+     "en": "brown hair",
+     "group": "color"
+    },
+    {
+     "label": "金髪",
+     "tag": "blonde hair",
+     "en": "blonde hair",
+     "group": "color"
+    },
+    {
+     "label": "銀髪",
+     "tag": "silver hair",
+     "en": "silver hair",
+     "group": "color"
+    },
+    {
+     "label": "白髪",
+     "tag": "white hair",
+     "en": "white hair",
+     "group": "color"
+    },
+    {
+     "label": "赤髪",
+     "tag": "red hair",
+     "en": "red hair",
+     "group": "color"
+    },
+    {
+     "label": "オレンジ髪",
+     "tag": "orange hair",
+     "en": "orange hair",
+     "group": "color"
+    },
+    {
+     "label": "ピンク髪",
+     "tag": "pink hair",
+     "en": "pink hair",
+     "group": "color"
+    },
+    {
+     "label": "青髪",
+     "tag": "blue hair",
+     "en": "blue hair",
+     "group": "color"
+    },
+    {
+     "label": "緑髪",
+     "tag": "green hair",
+     "en": "green hair",
+     "group": "color"
+    },
+    {
+     "label": "紫髪",
+     "tag": "purple hair",
+     "en": "purple hair",
+     "group": "color"
+    },
+    {
+     "label": "ロング",
+     "tag": "long hair",
+     "en": "long hair",
+     "group": "style"
+    },
+    {
+     "label": "ミディアム",
+     "tag": "medium hair",
+     "en": "medium hair",
+     "group": "style"
+    },
+    {
+     "label": "ショート",
+     "tag": "short hair",
+     "en": "short hair",
+     "group": "style"
+    },
+    {
+     "label": "ボブ",
+     "tag": "bob cut",
+     "en": "bob cut",
+     "group": "style"
+    },
+    {
+     "label": "ポニーテール",
+     "tag": "high ponytail",
+     "en": "high ponytail",
+     "group": "style"
+    },
+    {
+     "label": "低いポニーテール",
+     "tag": "low ponytail",
+     "en": "low ponytail",
+     "group": "style"
+    },
+    {
+     "label": "ツインテール",
+     "tag": "twintails",
+     "en": "twintails",
+     "group": "style"
+    },
+    {
+     "label": "お団子",
+     "tag": "hair bun",
+     "en": "hair bun",
+     "group": "style"
+    },
+    {
+     "label": "三つ編み",
+     "tag": "braid",
+     "en": "braid",
+     "group": "style"
+    },
+    {
+     "label": "ウェーブ",
+     "tag": "wavy hair",
+     "en": "wavy hair",
+     "group": "style"
+    },
+    {
+     "label": "姫カット",
+     "tag": "hime cut",
+     "en": "hime cut",
+     "group": "style"
+    },
+    {
+     "label": "オールバック",
+     "tag": "slicked back hair",
+     "en": "slicked back hair",
+     "group": "style"
+    }
+   ]
+  },
+  {
+   "id": "eyes",
+   "label": "目・顔の目印",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "青い目",
+     "tag": "blue eyes",
+     "en": "blue eyes",
+     "group": "color"
+    },
+    {
+     "label": "茶色の目",
+     "tag": "brown eyes",
+     "en": "brown eyes",
+     "group": "color"
+    },
+    {
+     "label": "緑の目",
+     "tag": "green eyes",
+     "en": "green eyes",
+     "group": "color"
+    },
+    {
+     "label": "赤い目",
+     "tag": "red eyes",
+     "en": "red eyes",
+     "group": "color"
+    },
+    {
+     "label": "紫の目",
+     "tag": "purple eyes",
+     "en": "purple eyes",
+     "group": "color"
+    },
+    {
+     "label": "金の目",
+     "tag": "yellow eyes",
+     "en": "yellow eyes",
+     "group": "color"
+    },
+    {
+     "label": "灰色の目",
+     "tag": "grey eyes",
+     "en": "grey eyes",
+     "group": "color"
+    },
+    {
+     "label": "黒い目",
+     "tag": "black eyes",
+     "en": "black eyes",
+     "group": "color"
+    },
+    {
+     "label": "たれ目",
+     "tag": "tareme",
+     "en": "gentle drooping eyes",
+     "group": "shape"
+    },
+    {
+     "label": "つり目",
+     "tag": "tsurime",
+     "en": "sharp upturned eyes",
+     "group": "shape"
+    },
+    {
+     "label": "目の下のほくろ",
+     "tag": "mole under eye",
+     "en": "a small mole under one eye",
+     "group": "mark"
+    },
+    {
+     "label": "口元のほくろ",
+     "tag": "mole under mouth",
+     "en": "a small mole under the mouth",
+     "group": "mark"
+    },
+    {
+     "label": "黒縁メガネ",
+     "tag": "black-framed eyewear",
+     "en": "black-framed glasses",
+     "group": "mark"
+    },
+    {
+     "label": "フープピアス",
+     "tag": "hoop earrings",
+     "en": "hoop earrings",
+     "group": "mark"
+    },
+    {
+     "label": "真珠のピアス",
+     "tag": "pearl earrings",
+     "en": "pearl earrings",
+     "group": "mark"
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "label": "服",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "白ブラウス＋グレーのカーディガン",
+     "tag": "white blouse, grey cardigan",
+     "en": "a white blouse and a grey cardigan"
+    },
+    {
+     "label": "白いセーター",
+     "tag": "white sweater",
+     "en": "a white sweater"
+    },
+    {
+     "label": "白シャツ",
+     "tag": "white collared shirt",
+     "en": "a white collared shirt"
+    },
+    {
+     "label": "パーカー",
+     "tag": "hoodie",
+     "en": "a hoodie"
+    },
+    {
+     "label": "Tシャツ＋ジーンズ",
+     "tag": "t-shirt, jeans",
+     "en": "a t-shirt and jeans"
+    },
+    {
+     "label": "スーツ",
+     "tag": "business suit, jacket",
+     "en": "a business suit"
+    },
+    {
+     "label": "コンシェルジュ制服",
+     "tag": "hotel uniform, navy blue blazer, white collared shirt, neck scarf, name tag",
+     "en": "a navy hotel concierge uniform with a neck scarf and a name tag"
+    },
+    {
+     "label": "カフェのエプロン",
+     "tag": "white collared shirt, black apron",
+     "en": "a white shirt and a black apron"
+    },
+    {
+     "label": "書店員",
+     "tag": "beige cardigan, white collared shirt, green apron",
+     "en": "a beige cardigan and a green apron over a white shirt"
+    },
+    {
+     "label": "白衣",
+     "tag": "white coat, lab coat",
+     "en": "a white lab coat"
+    },
+    {
+     "label": "ワンピース",
+     "tag": "dress",
+     "en": "a simple dress"
+    },
+    {
+     "label": "夏のワンピース",
+     "tag": "white sundress",
+     "en": "a white summer dress"
+    },
+    {
+     "label": "浴衣",
+     "tag": "yukata",
+     "en": "a yukata"
+    },
+    {
+     "label": "着物",
+     "tag": "kimono",
+     "en": "a kimono"
+    },
+    {
+     "label": "ドレス",
+     "tag": "evening gown",
+     "en": "an elegant evening gown"
+    },
+    {
+     "label": "コート＋マフラー",
+     "tag": "coat, scarf",
+     "en": "a coat and a scarf"
+    },
+    {
+     "label": "スポーツウェア",
+     "tag": "track jacket, sportswear",
+     "en": "sportswear"
+    },
+    {
+     "label": "水着（ビーチ）",
+     "tag": "swimsuit",
+     "en": "a swimsuit"
+    }
+   ]
+  },
+  {
+   "id": "expression",
+   "label": "表情",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "ほほえみ",
+     "tag": "smile",
+     "en": "smiling"
+    },
+    {
+     "label": "にっこり",
+     "tag": "grin",
+     "en": "grinning cheerfully"
+    },
+    {
+     "label": "目を閉じて笑う",
+     "tag": "closed eyes, smile",
+     "en": "smiling with eyes closed"
+    },
+    {
+     "label": "真顔",
+     "tag": "expressionless",
+     "en": "with a calm neutral face"
+    },
+    {
+     "label": "照れ",
+     "tag": "blush, shy",
+     "en": "looking a little shy"
+    },
+    {
+     "label": "驚き",
+     "tag": "surprised, open mouth",
+     "en": "looking surprised"
+    },
+    {
+     "label": "考え中",
+     "tag": "thinking, looking up",
+     "en": "looking up thoughtfully"
+    },
+    {
+     "label": "真剣",
+     "tag": "serious",
+     "en": "with a serious expression"
+    },
+    {
+     "label": "ウインク",
+     "tag": "one eye closed, smile",
+     "en": "winking"
+    },
+    {
+     "label": "困り顔",
+     "tag": "troubled eyebrows",
+     "en": "looking troubled"
+    }
+   ]
+  },
+  {
+   "id": "pose",
+   "label": "ポーズ・手",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "手を下ろして開く",
+     "tag": "arms at sides, open hands",
+     "en": "standing with both arms relaxed at the sides and hands open"
+    },
+    {
+     "label": "手を下ろす",
+     "tag": "arms at sides",
+     "en": "standing with arms at the sides"
+    },
+    {
+     "label": "手を前で組む",
+     "tag": "own hands together",
+     "en": "hands clasped together in front",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    },
+    {
+     "label": "腰に手",
+     "tag": "hands on own hips",
+     "en": "with hands on hips"
+    },
+    {
+     "label": "クリップボードを持つ",
+     "tag": "holding clipboard, holding with both hands",
+     "en": "holding a clipboard with both hands"
+    },
+    {
+     "label": "カップを持つ",
+     "tag": "holding cup",
+     "en": "holding a cup"
+    },
+    {
+     "label": "手を差し出す",
+     "tag": "arm out to side, palm up, open hand, presenting",
+     "en": "presenting something with one open palm"
+    },
+    {
+     "label": "あごに手",
+     "tag": "hand on own chin",
+     "en": "with one hand on the chin"
+    },
+    {
+     "label": "手を振る",
+     "tag": "waving",
+     "en": "waving one hand"
+    },
+    {
+     "label": "親指を立てる",
+     "tag": "thumbs up",
+     "en": "giving a thumbs up"
+    },
+    {
+     "label": "ピース",
+     "tag": "v",
+     "en": "making a peace sign"
+    },
+    {
+     "label": "座る",
+     "tag": "sitting",
+     "en": "sitting",
+     "group": "body"
+    },
+    {
+     "label": "立つ",
+     "tag": "standing",
+     "en": "standing",
+     "group": "body"
+    },
+    {
+     "label": "歩く",
+     "tag": "walking",
+     "en": "walking",
+     "group": "body"
+    },
+    {
+     "label": "こっちを見る",
+     "tag": "looking at viewer",
+     "en": "looking at the viewer",
+     "group": "gaze"
+    },
+    {
+     "label": "横顔",
+     "tag": "profile, looking to the side",
+     "en": "seen in profile",
+     "group": "gaze"
+    },
+    {
+     "label": "振り返る",
+     "tag": "looking back",
+     "en": "looking back over the shoulder",
+     "group": "gaze"
+    }
+   ]
+  },
+  {
+   "id": "framing",
+   "label": "構図・画角",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "足が切れる引き",
+     "tag": "feet out of frame",
+     "en": "knees-up shot with the feet out of frame"
+    },
+    {
+     "label": "ひざ上",
+     "tag": "cowboy shot",
+     "en": "knees-up shot"
+    },
+    {
+     "label": "胸から上",
+     "tag": "upper body",
+     "en": "upper body shot"
+    },
+    {
+     "label": "顔アップ",
+     "tag": "portrait, close-up",
+     "en": "close-up portrait"
+    },
+    {
+     "label": "全身",
+     "tag": "full body",
+     "en": "full body shot"
+    },
+    {
+     "label": "余白の多い引き",
+     "tag": "wide shot",
+     "en": "wide shot"
+    },
+    {
+     "label": "ぼかし背景",
+     "tag": "blurry background, depth of field",
+     "en": "with a softly blurred background",
+     "group": "bokeh"
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "label": "カメラの高さ",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "目の高さ",
+     "tag": "straight-on",
+     "en": "eye-level camera"
+    },
+    {
+     "label": "見下ろし",
+     "tag": "from above",
+     "en": "seen from a slightly high angle"
+    },
+    {
+     "label": "見上げ",
+     "tag": "from below",
+     "en": "seen from a slightly low angle"
+    },
+    {
+     "label": "横から",
+     "tag": "from side",
+     "en": "seen from the side"
+    },
+    {
+     "label": "後ろから",
+     "tag": "from behind",
+     "en": "seen from behind"
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "label": "背景・場所",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "ホテルのロビー",
+     "tag": "hotel lobby, indoors",
+     "en": "in a hotel lobby"
+    },
+    {
+     "label": "カフェ",
+     "tag": "cafe, indoors, coffee shop counter",
+     "en": "at a cafe counter"
+    },
+    {
+     "label": "書店",
+     "tag": "bookstore, indoors, bookshelf",
+     "en": "in a bookstore"
+    },
+    {
+     "label": "花屋",
+     "tag": "flower shop, indoors, flower",
+     "en": "in a flower shop"
+    },
+    {
+     "label": "パン屋",
+     "tag": "bakery, indoors, bread shelf",
+     "en": "in a bakery"
+    },
+    {
+     "label": "公園",
+     "tag": "park, trees",
+     "en": "in a park with trees"
+    },
+    {
+     "label": "街",
+     "tag": "city street, outdoors",
+     "en": "on a city street"
+    },
+    {
+     "label": "海辺",
+     "tag": "beach, ocean, outdoors",
+     "en": "on a beach by the sea"
+    },
+    {
+     "label": "駅",
+     "tag": "train station",
+     "en": "at a train station"
+    },
+    {
+     "label": "美術館",
+     "tag": "art museum, painting (object)",
+     "en": "in an art museum"
+    },
+    {
+     "label": "オフィス",
+     "tag": "office, indoors",
+     "en": "in an office"
+    },
+    {
+     "label": "自分の部屋",
+     "tag": "bedroom, indoors",
+     "en": "in a cozy room"
+    },
+    {
+     "label": "夏祭り",
+     "tag": "summer festival, paper lantern",
+     "en": "at a summer festival with paper lanterns"
+    },
+    {
+     "label": "桜並木",
+     "tag": "cherry blossoms",
+     "en": "under cherry blossom trees"
+    },
+    {
+     "label": "無地",
+     "tag": "simple background, white background",
+     "en": "against a plain white background"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "label": "光・時間帯",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "昼",
+     "tag": "daytime",
+     "en": "in daytime"
+    },
+    {
+     "label": "朝",
+     "tag": "morning, soft light",
+     "en": "in soft morning light"
+    },
+    {
+     "label": "夕焼け",
+     "tag": "sunset, golden hour",
+     "en": "in warm sunset light"
+    },
+    {
+     "label": "夜",
+     "tag": "night",
+     "en": "at night"
+    },
+    {
+     "label": "雨",
+     "tag": "rain",
+     "en": "on a rainy day"
+    },
+    {
+     "label": "雪",
+     "tag": "snow, winter",
+     "en": "on a snowy day"
+    },
+    {
+     "label": "逆光",
+     "tag": "backlighting",
+     "en": "with backlighting"
+    },
+    {
+     "label": "木漏れ日",
+     "tag": "dappled sunlight",
+     "en": "in dappled sunlight"
+    },
+    {
+     "label": "映画風の光",
+     "tag": "cinematic lighting",
+     "en": "with cinematic lighting"
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "label": "画風",
+   "modes": [
+    "anima",
+    "klein"
+   ],
+   "items": [
+    {
+     "label": "アニメ",
+     "tag": "anime coloring",
+     "en": "clean anime illustration"
+    },
+    {
+     "label": "フラット塗り",
+     "tag": "flat color, clean lineart",
+     "en": "flat colors with clean lineart"
+    },
+    {
+     "label": "水彩",
+     "tag": "watercolor (medium)",
+     "en": "soft watercolor painting style"
+    },
+    {
+     "label": "厚塗り",
+     "tag": "painterly",
+     "en": "painterly thick-paint style"
+    },
+    {
+     "label": "90年代アニメ",
+     "tag": "1990s (style), retro artstyle",
+     "en": "retro 1990s anime style"
+    },
+    {
+     "label": "絵本風",
+     "tag": "storybook illustration",
+     "en": "storybook illustration style"
+    },
+    {
+     "label": "線画",
+     "tag": "lineart, monochrome",
+     "en": "black and white line art"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "label": "品質タグ（Animagine）",
+   "modes": [
+    "anima"
+   ],
+   "items": [
+    {
+     "label": "標準セット",
+     "tag": "masterpiece, high score, great score, absurdres",
+     "en": ""
+    },
+    {
+     "label": "傑作のみ",
+     "tag": "masterpiece, best quality",
+     "en": ""
+    },
+    {
+     "label": "細部",
+     "tag": "highres, detailed eyes",
+     "en": ""
+    }
+   ]
+  },
+  {
+   "id": "motion",
+   "label": "動き",
+   "modes": [
+    "wan"
+   ],
+   "items": [
+    {
+     "label": "まばたき",
+     "tag": "blink",
+     "en": "blinks slowly once, {p} head and body stay still"
+    },
+    {
+     "label": "うなずき",
+     "tag": "nod",
+     "en": "nods slightly once"
+    },
+    {
+     "label": "髪の揺れ",
+     "tag": "sway",
+     "en": "__hair__ sways gently from side to side, {p} face and body stay still"
+    },
+    {
+     "label": "そよ風",
+     "tag": "breeze",
+     "en": "__breeze__",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    },
+    {
+     "label": "手を振る",
+     "tag": "wave",
+     "en": "raises one hand and waves in greeting"
+    },
+    {
+     "label": "お辞儀",
+     "tag": "bow",
+     "en": "bows politely from the waist, then straightens up"
+    },
+    {
+     "label": "親指を立てる",
+     "tag": "thumbs up",
+     "en": "raises one hand and gives a thumbs up"
+    },
+    {
+     "label": "紹介の手（出にくい）",
+     "tag": "present",
+     "en": "raises one hand to chest height with the open palm turned to the side as if introducing something",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    },
+    {
+     "label": "考える（出にくい）",
+     "tag": "think",
+     "en": "brings one hand to the chin and tilts the head a little as if thinking",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    },
+    {
+     "label": "呼吸とほほえみ",
+     "tag": "breathe",
+     "en": "smiles softly and breathes gently"
+    },
+    {
+     "label": "首をかしげる",
+     "tag": "head tilt",
+     "en": "tilts the head a little to one side"
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "label": "カメラ",
+   "modes": [
+    "wan"
+   ],
+   "items": [
+    {
+     "label": "固定",
+     "tag": "static",
+     "en": "locked-off static camera"
+    },
+    {
+     "label": "寄る",
+     "tag": "push-in",
+     "en": "Camera push-in shot, the camera moves steadily forward toward {p} face."
+    },
+    {
+     "label": "左へ横移動",
+     "tag": "pan left",
+     "en": "Camera pan shot, the camera moves steadily to the left across the scene."
+    },
+    {
+     "label": "右へ横移動（当たりにくい）",
+     "tag": "pan right",
+     "en": "Camera pan shot, the camera moves steadily to the right across the scene.",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    },
+    {
+     "label": "引く（当たりにくい）",
+     "tag": "pull back",
+     "en": "Zoom out shot, the camera slowly zooms out, {p} figure becomes smaller in the frame.",
+     "weak": true,
+     "note": "出にくい（当たりにくい）書き方です"
+    }
+   ]
+  },
+  {
+   "id": "vframing",
+   "label": "画角（最初の絵に合わせる）",
+   "modes": [
+    "wan"
+   ],
+   "items": [
+    {
+     "label": "ひざ上",
+     "tag": "cowboy",
+     "en": "cowboy shot, eye-level camera"
+    },
+    {
+     "label": "胸から上",
+     "tag": "bust",
+     "en": "bust-up shot, eye-level camera"
+    },
+    {
+     "label": "全身",
+     "tag": "full",
+     "en": "full body shot, eye-level camera"
+    }
+   ]
+  },
+  {
+   "id": "vplace",
+   "label": "背景（最初の絵に合わせる）",
+   "modes": [
+    "wan"
+   ],
+   "items": [
+    {
+     "label": "ホテルのロビー",
+     "tag": "hotel lobby, indoors",
+     "en": "hotel lobby background"
+    },
+    {
+     "label": "カフェ",
+     "tag": "cafe, indoors, coffee shop counter",
+     "en": "cafe background"
+    },
+    {
+     "label": "書店",
+     "tag": "bookstore, indoors, bookshelf",
+     "en": "bookstore background"
+    },
+    {
+     "label": "花屋",
+     "tag": "flower shop, indoors, flower",
+     "en": "flower shop background"
+    },
+    {
+     "label": "パン屋",
+     "tag": "bakery, indoors, bread shelf",
+     "en": "bakery background"
+    },
+    {
+     "label": "公園",
+     "tag": "park, trees",
+     "en": "park background"
+    },
+    {
+     "label": "街",
+     "tag": "city street, outdoors",
+     "en": "city street background"
+    },
+    {
+     "label": "海辺",
+     "tag": "beach, ocean, outdoors",
+     "en": "beach background"
+    },
+    {
+     "label": "駅",
+     "tag": "train station",
+     "en": "train station background"
+    },
+    {
+     "label": "美術館",
+     "tag": "art museum, painting (object)",
+     "en": "art museum background"
+    },
+    {
+     "label": "オフィス",
+     "tag": "office, indoors",
+     "en": "office background"
+    },
+    {
+     "label": "自分の部屋",
+     "tag": "bedroom, indoors",
+     "en": "bedroom background"
+    },
+    {
+     "label": "夏祭り",
+     "tag": "summer festival, paper lantern",
+     "en": "summer festival background"
+    },
+    {
+     "label": "桜並木",
+     "tag": "cherry blossoms",
+     "en": "cherry blossoms background"
+    },
+    {
+     "label": "無地",
+     "tag": "plain",
+     "en": "plain background"
+    }
+   ]
+  },
+  {
+   "id": "vexpr",
+   "label": "表情",
+   "modes": [
+    "wan"
+   ],
+   "items": [
+    {
+     "label": "笑顔",
+     "tag": "smiling",
+     "en": "smiling"
+    },
+    {
+     "label": "穏やか",
+     "tag": "calm",
+     "en": "keeping a calm expression"
+    },
+    {
+     "label": "真剣",
+     "tag": "serious",
+     "en": "keeping a serious expression"
+    }
+   ]
+  }
+ ],
+ "negative_presets": [
+  {
+   "id": "anima_quality",
+   "label": "品質の否定（標準）",
+   "modes": [
+    "anima"
+   ],
+   "default": true,
+   "text": "lowres, bad anatomy, bad hands, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry"
+  },
+  {
+   "id": "anima_multi",
+   "label": "複数コマ・複数視点を避ける",
+   "modes": [
+    "anima"
+   ],
+   "default": true,
+   "text": "multiple views"
+  },
+  {
+   "id": "head",
+   "label": "頭の見切れを避ける",
+   "modes": [
+    "anima"
+   ],
+   "default": false,
+   "text": "head out of frame, out of frame"
+  },
+  {
+   "id": "wan_quality",
+   "label": "動画の否定（標準）",
+   "modes": [
+    "wan"
+   ],
+   "default": true,
+   "text": "bright colors, overexposed, static, blurred details, subtitles, worst quality, low quality, jpeg artifacts, ugly, deformed, extra fingers, poorly drawn hands, poorly drawn face, mutated, fused fingers, messy background, many people in the background, text, watermark"
+  },
+  {
+   "id": "sfw",
+   "label": "露出を避ける",
+   "modes": [
+    "anima",
+    "wan"
+   ],
+   "default": true,
+   "text": "nsfw, nude, underwear"
+  },
+  {
+   "id": "text",
+   "label": "文字・ロゴを避ける",
+   "modes": [
+    "anima",
+    "wan"
+   ],
+   "default": false,
+   "text": "text, logo, watermark, signature"
+  }
+ ]
+}

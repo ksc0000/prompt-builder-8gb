@@ -1,0 +1,42 @@
+{
+ "ui_port": 8765,
+ "comfy_port": 8391,
+ "turn_minutes": 20,
+ "max_wait_hours": 14,
+ "min_free_gib": { "anima": 14, "klein": 20, "wan": 20 },
+ "gate": { "max_vram_used_mib": 2500, "max_gpu_temp_c": 85, "min_disk_free_gib": 8 },
+ "gpu_lease": {
+  "mode": "none",
+  "name": "prompt-builder",
+  "queue_file": "../gpu-lease/GPU-QUEUE.txt",
+  "flag_file": "../gpu-lease/GPU-WINDOW-ACTIVE",
+  "sidecar_next_to_cpu_only": true
+ },
+ "ffmpeg": "ffmpeg",
+ "models": {
+  "anima_checkpoint": "animagine-xl-4.0.safetensors",
+  "klein_unet": "flux-2-klein-4b-fp8.safetensors",
+  "klein_text_encoder": "qwen_3_4b.safetensors",
+  "klein_vae": "flux2-vae.safetensors",
+  "wan_unet_gguf": "Wan2.2-TI2V-5B-Q5_K_M.gguf",
+  "wan_text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+  "wan_vae": "wan2.2_vae.safetensors"
+ },
+ "profiles": {
+  "still": {
+   "py": "../ComfyUI_windows_portable/python_embeded/python.exe",
+   "cwd": "../ComfyUI_windows_portable",
+   "args": ["-s", "ComfyUI/main.py", "--windows-standalone-build", "--disable-pinned-memory"],
+   "env": {},
+   "model_paths": null
+  },
+  "wan": {
+   "py": "../ComfyUI_windows_portable/python_embeded/python.exe",
+   "cwd": "../ComfyUI_windows_portable",
+   "args": ["-s", "ComfyUI/main.py", "--windows-standalone-build", "--disable-metadata", "--preview-method", "none",
+            "--disable-api-nodes", "--reserve-vram", "1.0", "--disable-pinned-memory"],
+   "env": {},
+   "model_paths": null
+  }
+ }
+}
