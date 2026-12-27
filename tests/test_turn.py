@@ -9,6 +9,7 @@ T, S = os.environ['PB_TEST_DIR'], os.environ['PB_STATE']
 sc = os.path.join(T, 'GPU-WINDOW-ACTIVE.sidecar')
 rec = {'sidecar': open(sc, encoding='utf-8').read() if os.path.exists(sc) else None, 'flag': open(os.path.join(T, 'GPU-WINDOW-ACTIVE'), encoding='utf-8').read() if os.path.exists(os.path.join(T, 'GPU-WINDOW-ACTIVE')) else None, 'queue': open(os.path.join(T, 'GPU-QUEUE.txt'), encoding='utf-8').read() if os.path.exists(os.path.join(T, 'GPU-QUEUE.txt')) else None, 'args': sys.argv[1:]}
 json.dump(rec, open(os.path.join(T, 'seen.json'), 'w'))
+print('fake-runner-output', flush=True)
 if not os.path.exists(os.path.join(T, 'stall')):
     for n in os.listdir(os.path.join(S, 'queued')): os.rename(os.path.join(S, 'queued', n), os.path.join(S, 'done', n))
 '''
@@ -80,6 +81,21 @@ class Turn(unittest.TestCase):
         self.assertIn('owner=pb-cli-name ', seen['flag'])
         self.assertEqual(self.read('GPU-QUEUE.txt'), '')
         self.assertFalse(os.path.exists(os.path.join(self.d, 'GPU-WINDOW-ACTIVE')))
+
+    def test_runner_output_reaches_turn_log(self):
+        # サーバーと同じく gpu_turn の出力をファイルに向けた時、runner の出力もそのファイルに残る
+        self.write('GPU-QUEUE.txt', '')
+        log = os.path.join(self.d, 'turn.log')
+        with open(log, 'w', encoding='utf-8') as out:
+            p = subprocess.Popen([sys.executable, '-I', os.path.join(ROOT, 'gpu_turn.py')], stdout=out, stderr=subprocess.STDOUT,
+                                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                                 env=dict(os.environ, PB_TEST_DIR=self.d, PB_STATE=self.state, PB_PYTHON=sys.executable,
+                                          PB_CONFIG=os.path.join(self.d, 'config.json')))
+            self.assertEqual(p.wait(30), 0)
+        with open(log, encoding='utf-8') as f:
+            text = f.read()
+        self.assertIn('fake-runner-output', text)
+        self.assertIn('turn closed', text)
 
     def test_bad_queue_name_is_refused(self):
         r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'gpu_turn.py'), '--queue-name', 'bad name'], capture_output=True,

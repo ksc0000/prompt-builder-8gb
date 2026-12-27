@@ -158,6 +158,15 @@ def drop_line():
 
 
 def python(args, **kw):
+    # runner の出力（進み具合・失敗の理由）を自分のログに残す。Windows では明示して渡さないと子に引き継がれない
+    try:
+        out = sys.stdout if sys.stdout and sys.stdout.fileno() >= 0 else subprocess.DEVNULL
+    except (OSError, ValueError, AttributeError):
+        out = subprocess.DEVNULL
+    if out is not subprocess.DEVNULL:
+        out.flush()
+    kw.setdefault('stdout', out)
+    kw.setdefault('stderr', subprocess.STDOUT)
     return subprocess.Popen([PY, '-I', RUNNER] + args, **probe.popen_group(), **kw)
 
 
