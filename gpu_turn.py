@@ -1,6 +1,7 @@
 """GPU の番を待って 1 回分の番を取り、runner.py を動かす。サーバーが必要な時に起動する。
   python gpu_turn.py            待っているジョブが無くなるまで、番を取っては runner.py を動かす
   python gpu_turn.py --status   読むだけ（順番表・旗に何も書かない）。1 行の JSON を出す
+  --queue-name <名前>  順番表と旗に書く名前（config の gpu_lease.name より優先。server.py が常に渡す）
   PB_DRY=1 ：待つ処理は同じだが、順番表にも旗にも書かず、番を取らない
 
 GPU の譲り合い（config の gpu_lease.mode）：
@@ -25,7 +26,18 @@ Q = C.path_in_repo(LEASE.get('queue_file')) if FILE_MODE else None
 FLAG = C.path_in_repo(LEASE.get('flag_file')) if FILE_MODE else None
 SIDECAR_OK = FILE_MODE and LEASE.get('sidecar_next_to_cpu_only', True)
 RUNNER = os.path.join(TEST, 'runner.py') if TEST else os.path.join(C.ROOT, 'runner.py')
-ME = LEASE.get('name') or 'prompt-builder'
+
+
+def arg(name, argv=None):
+    """`--name 値` の値（無ければ None）。"""
+    a = sys.argv[1:] if argv is None else argv
+    return a[a.index(name) + 1] if name in a[:-1] else None
+
+
+# 順番表と旗に書く名前。--queue-name があれば設定より優先（プロセスのコマンドラインに名前が出る）
+ME = L.clean_line(arg('--queue-name') or LEASE.get('name') or 'prompt-builder')
+if not re.fullmatch(r'[\w.\-]{1,64}', ME):
+    sys.exit(f'queue name must be 1-64 letters, digits, ".", "_" or "-": {ME!r}')
 PY = os.environ.get('PB_PYTHON') or sys.executable
 DRY = os.environ.get('PB_DRY') == '1'
 MAX_VRAM = GATE.get('max_vram_used_mib')

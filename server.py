@@ -12,6 +12,15 @@ PORT = int(os.environ.get('PB_PORT') or CFG['ui_port'])
 LOCK = threading.Lock()
 WORKER = {'p': None}
 NOWIN = getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+
+def _arg(name):
+    a = sys.argv[1:]
+    return a[a.index(name) + 1] if name in a[:-1] else None
+
+
+# GPU の順番表に書く名前。gpu_turn.py には常にコマンドラインで渡す（ps / タスクマネージャーで誰の行か分かる）
+QUEUE_NAME = _arg('--queue-name') or CFG['gpu_lease'].get('name') or 'prompt-builder'
+TURN = [sys.executable, '-I', os.path.join(C.ROOT, 'gpu_turn.py'), '--queue-name', QUEUE_NAME]
 PRESETS = os.path.join(C.STATE, 'presets.json')
 HISTORY = os.path.join(C.STATE, 'history.json')
 # 既定値と範囲： mode -> (幅, 高さ, steps, cfg)
@@ -95,7 +104,7 @@ def ensure_worker():
             return
         out = open(os.path.join(C.STATE, 'logs', 'gpu_turn.log'), 'a', encoding='utf-8')
         env = dict(os.environ, PB_PYTHON=sys.executable)
-        WORKER['p'] = subprocess.Popen([sys.executable, '-I', os.path.join(C.ROOT, 'gpu_turn.py')],
+        WORKER['p'] = subprocess.Popen(TURN,
                                        stdout=out, stderr=subprocess.STDOUT, env=env, creationflags=NOWIN)
         out.close()
 
@@ -208,7 +217,7 @@ class H(http.server.BaseHTTPRequestHandler):
             if u.path == '/api/history':
                 return self.send(200, C.read_json(HISTORY, [])[:60])
             if u.path == '/api/gpu':      # 読むだけ
-                r = subprocess.run([sys.executable, '-I', os.path.join(C.ROOT, 'gpu_turn.py'), '--status'],
+                r = subprocess.run(TURN + ['--status'],
                                    capture_output=True, text=True, encoding='utf-8', timeout=120, creationflags=NOWIN)
                 return self.send(200, json.loads(r.stdout.strip().splitlines()[-1]))
             if u.path.startswith('/file/'):

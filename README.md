@@ -119,6 +119,13 @@ ComfyUI-GGUF は `ComfyUI/custom_nodes/` に入れ、その `requirements.txt`�
 
 `queue_file` と `flag_file` は、分け合う全員が読み書きできる同じ場所を指してください（相対パスはこのフォルダから数えます）。
 
+順番表に書く名前は `gpu_lease.name` か、起動時の `--queue-name` で決めます（`--queue-name` が優先）。
+サーバーは `gpu_turn.py` をいつも `--queue-name <名前>` つきで起動するので、プロセスのコマンドラインを見れば、順番表のどの行がどのプロセスかが分かります。
+
+```
+python -I server.py --queue-name my-pb
+```
+
 ## 安全のための決まり（外せません）
 
 この決まりは機能の一部で、既定で有効、設定では外せません（`prompt.py` に書いてあります）。
@@ -185,6 +192,8 @@ Set `"mode": "file"` to share one GPU with other tools, scripts or agents throug
 - **flag file**: present only while the GPU is in use, created exclusively, `owner=<name> phase=gen created=… pid=…`; only the owner removes it.
 - **sidecar flag** (`<flag>.sidecar`): if the flag holder is doing CPU-only work (`phase=score` or `gpu=none`) and VRAM is nearly free, the next in line may run one turn next to it.
 - If you are first but cannot start for your own reasons for 10 minutes, you move to the end of the queue.
+
+The name written to the queue is `gpu_lease.name`, or `--queue-name <name>` on the command line (which wins), e.g. `python -I server.py --queue-name my-pb`. The server always starts `gpu_turn.py` with `--queue-name`, so the process command line shows which queue line belongs to which process.
 
 ### Safety (always on)
 These rules are a feature: on by default, in the code (`prompt.py`), and **not** removable by configuration.

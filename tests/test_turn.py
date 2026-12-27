@@ -69,6 +69,24 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.read('GPU-QUEUE.txt'), 'next-tool\r\n')
         self.assertFalse(os.path.exists(os.path.join(self.d, 'GPU-WINDOW-ACTIVE')))
 
+    def test_queue_name_from_command_line(self):
+        # --queue-name は config の名前より優先し、旗・順番表にもその名前で書く
+        self.write('GPU-QUEUE.txt', '')
+        p = subprocess.Popen([sys.executable, '-I', os.path.join(ROOT, 'gpu_turn.py'), '--queue-name', 'pb-cli-name'], stdout=subprocess.DEVNULL,
+                             env=dict(os.environ, PB_TEST_DIR=self.d, PB_STATE=self.state, PB_PYTHON=sys.executable,
+                                      PB_CONFIG=os.path.join(self.d, 'config.json')))
+        self.assertEqual(p.wait(30), 0)
+        seen = json.loads(self.read('seen.json'))
+        self.assertIn('owner=pb-cli-name ', seen['flag'])
+        self.assertEqual(self.read('GPU-QUEUE.txt'), '')
+        self.assertFalse(os.path.exists(os.path.join(self.d, 'GPU-WINDOW-ACTIVE')))
+
+    def test_bad_queue_name_is_refused(self):
+        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'gpu_turn.py'), '--queue-name', 'bad name'], capture_output=True,
+                           env=dict(os.environ, PB_TEST_DIR=self.d, PB_STATE=self.state, PB_CONFIG=os.path.join(self.d, 'config.json')))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.read('GPU-QUEUE.txt'), 'other-tool\r\n')
+
     def test_others_flag_is_never_touched_and_cancel_leaves_queue(self):
         self.write('GPU-QUEUE.txt', '')
         self.write('GPU-WINDOW-ACTIVE', 'owner=other-tool pid=1')
