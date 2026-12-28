@@ -152,7 +152,7 @@ ComfyUI-GGUF は `ComfyUI/custom_nodes/` に入れ、その `requirements.txt`�
 - コピーできると「コピーしました」と出ます。`navigator.clipboard` が使えないブラウザでは、隠した入力欄からのコピーに切り替えます。
 
 ### テンプレート
-画面の状態（モード・選んだボタン・自由入力・否定・生成の設定）をテンプレートとして呼び出せます。組み込みで 66 種類あります。
+画面の状態（モード・選んだボタン・自由入力・否定・生成の設定）をテンプレートとして呼び出せます。組み込みで 166 種類あります。
 
 ![テンプレートの画面](docs/images/ui-templates.png)
 
@@ -292,7 +292,7 @@ A template is a saved UI state: mode, chosen buttons, free text, negatives and s
 
 ![Template panel](docs/images/ui-templates.png)
 
-- **66 built-in templates** in `templates/builtin.json` (each has `mode`, `category`, `title_ja`, `title_en`): scenes 27 (work, seasons, hobbies, town, travel — including the 16 example scenes above), outfits 11, composition 7, light and time 7, art style 6 (including a 3D CG look for klein), video 8 (Wan gestures and camera moves: nod, wave, look back, thumbs up, slow push-in, loop…). All people are fictional adults; no real people, existing characters or brands.
+- **166 built-in templates** in `templates/builtin.json` (each has `mode`, `category`, `title_ja`, `title_en`): scenes 77 (work, seasons and events, hobbies, town, travel — including the 16 example scenes above), outfits 31, composition 15, light and time 15, art style 12 (including a 3D CG look for klein), video 16 (Wan gestures and camera moves: nod, wave, look back, hair tuck, sip, slow push-in, pan, loop…). All people are fictional adults; no real people, existing characters or brands.
 - Category tabs, search (Japanese, English or tag names) and a "usable in the current mode" filter. Click a template, pick the slot values, then **この内容で読み込む** (apply). Everything stays editable afterwards.
 - Scene templates replace the current selection; outfit, composition, light, style and video templates are layered on top (only buttons of the same category are swapped). If a template cannot be layered onto the current mode, the app switches to the template's mode.
 - **My templates**: **今の状態をテンプレートとして保存** saves the current state (checked categories become slots); rename and delete are available. They are stored in `state/templates.json` (gitignored).

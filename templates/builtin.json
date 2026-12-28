@@ -2407,6 +2407,4607 @@
    }
   },
   {
+   "id": "scene-nurse",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：看護師",
+   "title_en": "Work: nurse",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ポニーテール",
+      "tag": "high ponytail",
+      "en": "high ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "クリップボードを持つ",
+      "tag": "holding clipboard, holding with both hands",
+      "en": "holding a clipboard with both hands"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "病院の廊下",
+      "tag": "hospital, hallway, indoors",
+      "en": "in a bright hospital hallway"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "light blue scrubs, nurse"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-pilot",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：パイロット",
+   "title_en": "Work: airline pilot",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "低いポニーテール",
+      "tag": "low ponytail",
+      "en": "low ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "帽子に手をそえる",
+      "tag": "hand on headwear, standing",
+      "en": "standing with a hand on her cap"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "空港の滑走路",
+      "tag": "airport, airplane, runway, outdoors",
+      "en": "at an airport with an airplane on the runway"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "pilot uniform, navy blue jacket, peaked cap, necktie"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-librarian",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：図書館司書",
+   "title_en": "Work: librarian",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "eyes",
+      "label": "黒縁メガネ",
+      "tag": "black-framed eyewear",
+      "en": "black-framed glasses",
+      "group": "mark"
+     },
+     {
+      "cat": "pose",
+      "label": "本を抱える",
+      "tag": "holding book, stack of books",
+      "en": "holding a stack of books"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "図書館",
+      "tag": "library, bookshelf, indoors",
+      "en": "in a quiet library with tall bookshelves"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "beige cardigan, white collared shirt, long skirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-lecturer",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：大学の講師",
+   "title_en": "Work: university lecturer",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ボブ",
+      "tag": "bob cut",
+      "en": "bob cut",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "黒板を指す",
+      "tag": "holding chalk, pointing, chalkboard",
+      "en": "pointing at a chalkboard with a piece of chalk"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "講義室",
+      "tag": "lecture hall, chalkboard, indoors",
+      "en": "in a university lecture hall"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "スーツ"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-photographer",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：カメラマン",
+   "title_en": "Work: photographer",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "カメラを構える",
+      "tag": "holding camera, taking picture",
+      "en": "holding a camera and taking a picture"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "街",
+      "tag": "city street, outdoors",
+      "en": "on a city street"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "denim jacket, white t-shirt, black pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-dj",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：DJ ブース",
+   "title_en": "Hobby: DJ booth",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ターンテーブルを回す",
+      "tag": "dj, turntable, hand on headphones",
+      "en": "playing records at a turntable with one hand on her headphones"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "クラブの DJ ブース",
+      "tag": "dj booth, club, neon lights, indoors",
+      "en": "in a DJ booth with neon lights"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "青髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "black hoodie, headphones around neck"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-stage-dancer",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：ステージで踊る",
+   "title_en": "Work: stage dancer",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ポニーテール",
+      "tag": "high ponytail",
+      "en": "high ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "踊る",
+      "tag": "dancing, arm up",
+      "en": "dancing with one arm raised"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "ステージ",
+      "tag": "stage, stage lights, concert",
+      "en": "on a concert stage with stage lights"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "ピンク髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "idol, stage costume, frilled jacket, long pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-game-dev",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：ゲーム開発者",
+   "title_en": "Work: game developer",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "eyes",
+      "label": "黒縁メガネ",
+      "tag": "black-framed eyewear",
+      "en": "black-framed glasses",
+      "group": "mark"
+     },
+     {
+      "cat": "pose",
+      "label": "キーボードを打つ",
+      "tag": "sitting, typing, keyboard (computer)",
+      "en": "sitting and typing on a keyboard"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "モニターの並ぶ机",
+      "tag": "office, computer, multiple monitors, indoors",
+      "en": "at a desk with several monitors"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "パーカー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "考え中"
+    }
+   }
+  },
+  {
+   "id": "scene-architect",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：建築士",
+   "title_en": "Work: architect",
+   "state": {
+    "subject": "m",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "図面を広げる",
+      "tag": "holding blueprint",
+      "en": "holding a large blueprint"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "設計事務所",
+      "tag": "office, architectural model, desk, indoors",
+      "en": "in an architecture office with a building model"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "white collared shirt, sleeves rolled up, grey pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-pastry-chef",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：パティシエ",
+   "title_en": "Work: pastry chef",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "お団子",
+      "tag": "hair bun",
+      "en": "hair bun",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ケーキを飾る",
+      "tag": "holding pastry bag, decorating cake",
+      "en": "decorating a cake with a piping bag"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "製菓の厨房",
+      "tag": "kitchen, cake, pastry, indoors",
+      "en": "in a pastry kitchen with cakes"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "金髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "chef uniform, white jacket, apron"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-gardener",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：庭師",
+   "title_en": "Work: gardener",
+   "state": {
+    "subject": "m",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "剪定ばさみを持つ",
+      "tag": "holding shears, pruning",
+      "en": "pruning a tree with garden shears"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "日本庭園",
+      "tag": "japanese garden, pine tree, outdoors",
+      "en": "in a Japanese garden with pine trees"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "work clothes, overalls, gloves, towel around neck"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-flight-attendant",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：客室乗務員",
+   "title_en": "Work: flight attendant",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "お団子",
+      "tag": "hair bun",
+      "en": "hair bun",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "手を前で組む",
+      "tag": "own hands together",
+      "en": "hands clasped together in front"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "飛行機の通路",
+      "tag": "airplane interior, aisle, seat",
+      "en": "in the aisle of an airplane cabin"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "flight attendant uniform, navy blue blazer, neck scarf, knee-length skirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-police",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：警察官",
+   "title_en": "Work: police officer",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "低いポニーテール",
+      "tag": "low ponytail",
+      "en": "low ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "敬礼する",
+      "tag": "salute",
+      "en": "giving a salute"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "街",
+      "tag": "city street, outdoors",
+      "en": "on a city street"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "police uniform, police hat"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-firefighter",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：消防士",
+   "title_en": "Work: firefighter",
+   "state": {
+    "subject": "m",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ホースを持つ",
+      "tag": "holding hose",
+      "en": "holding a fire hose"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "消防署",
+      "tag": "fire station, fire truck, outdoors",
+      "en": "in front of a fire station with a fire truck"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "firefighter uniform, helmet"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-mechanic",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：整備士",
+   "title_en": "Work: mechanic",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ポニーテール",
+      "tag": "high ponytail",
+      "en": "high ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "スパナを持つ",
+      "tag": "holding wrench",
+      "en": "holding a wrench"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "整備工場",
+      "tag": "garage, car, tools, indoors",
+      "en": "in a car repair garage with tools"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "赤髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "grey jumpsuit, work gloves"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-presenter",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：会議でプレゼン",
+   "title_en": "Work: presenting in a meeting",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ボブ",
+      "tag": "bob cut",
+      "en": "bob cut",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "手を差し出す",
+      "tag": "arm out to side, palm up, open hand, presenting",
+      "en": "presenting something with one open palm"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "会議室",
+      "tag": "conference room, projector screen, indoors",
+      "en": "in a conference room with a projector screen"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "pant suit, black jacket, black pants, white collared shirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-scientist",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "仕事：研究者と顕微鏡",
+   "title_en": "Work: scientist with a microscope",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "eyes",
+      "label": "黒縁メガネ",
+      "tag": "black-framed eyewear",
+      "en": "black-framed glasses",
+      "group": "mark"
+     },
+     {
+      "cat": "pose",
+      "label": "顕微鏡をのぞく",
+      "tag": "microscope, looking at object, sitting",
+      "en": "looking into a microscope"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "研究室",
+      "tag": "laboratory, glassware, indoors",
+      "en": "in a bright science lab with glassware"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "銀髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "白衣"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-yoga",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：ヨガ",
+   "title_en": "Hobby: yoga",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ポニーテール",
+      "tag": "high ponytail",
+      "en": "high ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "木のポーズ",
+      "tag": "yoga, standing on one leg, hands together",
+      "en": "doing a tree pose on one leg"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "ヨガスタジオ",
+      "tag": "yoga studio, wooden floor, plant, indoors",
+      "en": "in a bright yoga studio with plants"
+     },
+     {
+      "cat": "light",
+      "label": "朝",
+      "tag": "morning, soft light",
+      "en": "in soft morning light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "long sleeves, sportswear, yoga pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "目を閉じて笑う"
+    }
+   }
+  },
+  {
+   "id": "scene-cycling",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：サイクリング",
+   "title_en": "Hobby: cycling",
+   "state": {
+    "subject": "m",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "自転車に乗る",
+      "tag": "riding bicycle",
+      "en": "riding a bicycle"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "田舎の道",
+      "tag": "country road, blue sky, outdoors",
+      "en": "on a country road under a blue sky"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 1216,
+    "height": 832,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "cycling jersey, bicycle helmet, long pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-skiing",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：スキー",
+   "title_en": "Hobby: skiing",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ストックを持つ",
+      "tag": "holding ski poles, skis",
+      "en": "holding ski poles"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "ゲレンデ",
+      "tag": "ski slope, snow, mountain, outdoors",
+      "en": "on a snowy ski slope in the mountains"
+     },
+     {
+      "cat": "light",
+      "label": "雪",
+      "tag": "snow, winter",
+      "en": "on a snowy day"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "ski wear, winter jacket, beanie, goggles on head"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-tennis",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：テニス",
+   "title_en": "Hobby: tennis",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ポニーテール",
+      "tag": "high ponytail",
+      "en": "high ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ラケットを構える",
+      "tag": "holding tennis racket",
+      "en": "holding a tennis racket"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "テニスコート",
+      "tag": "tennis court, outdoors",
+      "en": "on a tennis court"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "金髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "white polo shirt, track pants, visor cap"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-guitar-home",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：部屋でギター",
+   "title_en": "Hobby: guitar at home",
+   "state": {
+    "subject": "m",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ギターを弾く",
+      "tag": "playing guitar, acoustic guitar, sitting",
+      "en": "sitting and playing an acoustic guitar"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "自分の部屋",
+      "tag": "bedroom, indoors",
+      "en": "in a cozy room"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "パーカー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "目を閉じて笑う"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-cooking-home",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：家で料理",
+   "title_en": "Hobby: cooking at home",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "低いポニーテール",
+      "tag": "low ponytail",
+      "en": "low ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "おたまを持つ",
+      "tag": "cooking, holding ladle, pot",
+      "en": "cooking with a ladle and a pot"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "家のキッチン",
+      "tag": "kitchen, indoors",
+      "en": "in a cozy home kitchen"
+     },
+     {
+      "cat": "light",
+      "label": "朝",
+      "tag": "morning, soft light",
+      "en": "in soft morning light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "white sweater, apron"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-aquarium",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：水族館",
+   "title_en": "Town: aquarium",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "水槽を見上げる",
+      "tag": "standing, looking up",
+      "en": "standing and looking up"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "水族館の大水槽",
+      "tag": "aquarium, fish, water, indoors",
+      "en": "in front of a large aquarium tank with fish"
+     },
+     {
+      "cat": "light",
+      "label": "青い薄明かり",
+      "tag": "blue theme, dim lighting",
+      "en": "in dim blue light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "ワンピース"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-planetarium",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：プラネタリウム",
+   "title_en": "Town: planetarium",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ボブ",
+      "tag": "bob cut",
+      "en": "bob cut",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "座って見上げる",
+      "tag": "sitting, looking up",
+      "en": "sitting and looking up"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "プラネタリウム",
+      "tag": "planetarium, starry sky, indoors",
+      "en": "inside a planetarium under a starry dome"
+     },
+     {
+      "cat": "light",
+      "label": "暗い場内",
+      "tag": "dark, starlight",
+      "en": "in the dark under starlight"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "白いセーター"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-karaoke",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "趣味：友だちとカラオケ",
+   "title_en": "Hobby: karaoke with a friend",
+   "state": {
+    "subject": "ff",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "マイクで歌う",
+      "tag": "holding microphone, singing, sitting",
+      "en": "singing with a microphone while sitting"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "カラオケの個室",
+      "tag": "karaoke, couch, indoors",
+      "en": "in a karaoke room with a couch"
+     },
+     {
+      "cat": "light",
+      "label": "カラフルな照明",
+      "tag": "colorful lights, dim lighting",
+      "en": "under colorful party lights"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "パーカー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-shopping",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：ショッピング",
+   "title_en": "Town: shopping",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ウェーブ",
+      "tag": "wavy hair",
+      "en": "wavy hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "紙袋を持つ",
+      "tag": "holding shopping bag",
+      "en": "holding shopping bags"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "商店街",
+      "tag": "shopping street, shop window, outdoors",
+      "en": "on a shopping street lined with shop windows"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "金髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "コート＋マフラー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-cafe-study",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：カフェで勉強",
+   "title_en": "Town: studying at a cafe",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "eyes",
+      "label": "黒縁メガネ",
+      "tag": "black-framed eyewear",
+      "en": "black-framed glasses",
+      "group": "mark"
+     },
+     {
+      "cat": "pose",
+      "label": "ノートに書く",
+      "tag": "sitting, writing, notebook, laptop, table",
+      "en": "sitting at a table writing in a notebook next to a laptop"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "slot": "place"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "白ブラウス＋グレーのカーディガン"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "考え中"
+    },
+    "place": {
+     "label_ja": "場所",
+     "label_en": "Place",
+     "cat": "place",
+     "default": "カフェ"
+    }
+   }
+  },
+  {
+   "id": "scene-rooftop",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：夕暮れの屋上",
+   "title_en": "Town: rooftop at dusk",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "手すりにもたれる",
+      "tag": "leaning on railing",
+      "en": "leaning on a railing"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "屋上と街並み",
+      "tag": "rooftop, railing, cityscape, outdoors",
+      "en": "on a rooftop overlooking the city skyline"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "white collared shirt, long skirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-konbini-night",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：夜のコンビニ",
+   "title_en": "Town: convenience store at night",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "レジ袋を持つ",
+      "tag": "holding plastic bag",
+      "en": "holding a plastic shopping bag"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "コンビニの前",
+      "tag": "convenience store, storefront, outdoors",
+      "en": "in front of a brightly lit convenience store"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "パーカー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-rooftop-garden",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：屋上庭園",
+   "title_en": "Town: rooftop garden",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ウェーブ",
+      "tag": "wavy hair",
+      "en": "wavy hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "カップを持つ",
+      "tag": "holding cup",
+      "en": "holding a cup"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "屋上庭園",
+      "tag": "rooftop, garden, plant, bench, outdoors",
+      "en": "in a green rooftop garden with benches"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "white sweater, long skirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-hatsumode",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：初詣",
+   "title_en": "Season: New Year shrine visit",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "お団子",
+      "tag": "hair bun",
+      "en": "hair bun",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "手を合わせる",
+      "tag": "praying, own hands together",
+      "en": "praying with her hands together"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "神社と鳥居",
+      "tag": "shrine, torii, winter, outdoors",
+      "en": "at a shrine with a red torii gate"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "着物"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "目を閉じて笑う"
+    }
+   }
+  },
+  {
+   "id": "scene-hanami",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：お花見ピクニック",
+   "title_en": "Season: hanami picnic",
+   "state": {
+    "subject": "ff",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "シートに座る",
+      "tag": "sitting, picnic blanket, picnic basket",
+      "en": "sitting on a picnic blanket"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "桜の公園",
+      "tag": "cherry blossoms, park, outdoors",
+      "en": "in a park under cherry blossoms"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 1216,
+    "height": 832,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "白ブラウス＋グレーのカーディガン"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-hydrangea",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：梅雨のあじさい",
+   "title_en": "Season: hydrangeas in the rainy season",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ボブ",
+      "tag": "bob cut",
+      "en": "bob cut",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "傘をさす",
+      "tag": "holding umbrella",
+      "en": "holding an umbrella"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "あじさいの小道",
+      "tag": "hydrangea, flower, path, outdoors",
+      "en": "on a path lined with hydrangeas"
+     },
+     {
+      "cat": "light",
+      "label": "雨",
+      "tag": "rain",
+      "en": "on a rainy day"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "ワンピース"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-fireworks",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：花火大会",
+   "title_en": "Season: fireworks festival",
+   "state": {
+    "subject": "fm",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "お団子",
+      "tag": "hair bun",
+      "en": "hair bun",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "並んで見上げる",
+      "tag": "side-by-side, looking up",
+      "en": "standing side by side and looking up"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "川辺の花火",
+      "tag": "aerial fireworks, night sky, riverbank, outdoors",
+      "en": "on a riverbank under fireworks"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "浴衣"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-halloween",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：ハロウィンの仮装パーティー",
+   "title_en": "Season: Halloween costume party",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "かぼちゃのランタンを持つ",
+      "tag": "holding jack-o'-lantern",
+      "en": "holding a jack-o'-lantern"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "ハロウィンの飾りの部屋",
+      "tag": "halloween, pumpkin, party, indoors",
+      "en": "at a Halloween party decorated with pumpkins"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "紫髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "witch hat, long black dress, long sleeves, cape"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ウインク"
+    }
+   }
+  },
+  {
+   "id": "scene-christmas-market",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：クリスマスマーケット",
+   "title_en": "Season: Christmas market",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "カップを持つ",
+      "tag": "holding cup",
+      "en": "holding a cup"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     },
+     {
+      "cat": "place",
+      "label": "クリスマスマーケット",
+      "tag": "christmas market, christmas lights, stall, outdoors",
+      "en": "at a Christmas market with string lights"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "金髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "コート＋マフラー"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-snowman",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：雪だるまづくり",
+   "title_en": "Season: building a snowman",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "雪だるまを作る",
+      "tag": "snowman, squatting",
+      "en": "building a snowman"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "公園",
+      "tag": "park, trees",
+      "en": "in a park with trees"
+     },
+     {
+      "cat": "light",
+      "label": "雪",
+      "tag": "snow, winter",
+      "en": "on a snowy day"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "down jacket, beanie, scarf, mittens"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-sunflower",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "季節：ひまわり畑",
+   "title_en": "Season: sunflower field",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "clothes",
+      "label": "麦わら帽子",
+      "tag": "straw hat",
+      "en": "a straw hat"
+     },
+     {
+      "cat": "pose",
+      "label": "帽子を押さえる",
+      "tag": "hand on headwear",
+      "en": "holding her hat down"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "ひまわり畑",
+      "tag": "sunflower field, blue sky, outdoors",
+      "en": "in a sunflower field under a blue sky"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "夏のワンピース"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-neon-night",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "街：ネオンの夜の街",
+   "title_en": "Town: neon city at night",
+   "state": {
+    "subject": "m",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ミディアム",
+      "tag": "medium hair",
+      "en": "medium hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ポケットに手",
+      "tag": "hands in pockets, standing",
+      "en": "standing with his hands in his pockets"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "ネオン街",
+      "tag": "city street, neon lights, outdoors",
+      "en": "on a city street full of neon signs"
+     },
+     {
+      "cat": "light",
+      "label": "夜",
+      "tag": "night",
+      "en": "at night"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "black leather jacket, black pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-rice-field",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：田んぼの田舎道",
+   "title_en": "Travel: countryside rice fields",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ロング",
+      "tag": "long hair",
+      "en": "long hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "clothes",
+      "label": "麦わら帽子",
+      "tag": "straw hat",
+      "en": "a straw hat"
+     },
+     {
+      "cat": "pose",
+      "label": "歩く",
+      "tag": "walking",
+      "en": "walking",
+      "group": "body"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "田んぼと田舎道",
+      "tag": "rice paddy, countryside, blue sky, outdoors",
+      "en": "on a country road between green rice fields"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 1216,
+    "height": 832,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "夏のワンピース"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-old-street",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：古い町並み",
+   "title_en": "Travel: old Japanese street",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "低いポニーテール",
+      "tag": "low ponytail",
+      "en": "low ponytail",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "歩く",
+      "tag": "walking",
+      "en": "walking",
+      "group": "body"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "古い町並み",
+      "tag": "japanese architecture, wooden building, stone pavement, outdoors",
+      "en": "on an old street of traditional wooden houses"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "cardigan, long skirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-europe-street",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：ヨーロッパの石畳",
+   "title_en": "Travel: European cobblestone street",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ウェーブ",
+      "tag": "wavy hair",
+      "en": "wavy hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "振り返る",
+      "tag": "looking back",
+      "en": "looking back over the shoulder",
+      "group": "gaze"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "石畳の街",
+      "tag": "european architecture, cobblestone, street, outdoors",
+      "en": "on a European cobblestone street"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "金髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "trench coat, turtleneck sweater"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    }
+   }
+  },
+  {
+   "id": "scene-lighthouse",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：灯台のある岬",
+   "title_en": "Travel: lighthouse cape",
+   "state": {
+    "subject": "m",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "立つ",
+      "tag": "standing",
+      "en": "standing",
+      "group": "body"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "灯台と海",
+      "tag": "lighthouse, cliff, ocean, outdoors",
+      "en": "on a seaside cliff with a lighthouse"
+     },
+     {
+      "slot": "light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 1216,
+    "height": 832,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "windbreaker, backpack"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "夕焼け"
+    }
+   }
+  },
+  {
+   "id": "scene-platform",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：朝の駅のホーム",
+   "title_en": "Travel: train platform in the morning",
+   "state": {
+    "subject": "m",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ショート",
+      "tag": "short hair",
+      "en": "short hair",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "かばんを持つ",
+      "tag": "holding bag, standing",
+      "en": "standing with a bag in his hand"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     },
+     {
+      "cat": "place",
+      "label": "駅のホーム",
+      "tag": "train station, railway platform, train",
+      "en": "on a train platform with a train arriving"
+     },
+     {
+      "cat": "light",
+      "label": "朝",
+      "tag": "morning, soft light",
+      "en": "in soft morning light"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "黒髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "スーツ"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "真剣"
+    }
+   }
+  },
+  {
+   "id": "scene-airport",
+   "category": "scene",
+   "mode": "anima",
+   "title_ja": "旅：空港のロビー",
+   "title_en": "Travel: airport lobby",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "quality",
+      "label": "標準セット",
+      "tag": "masterpiece, high score, great score, absurdres",
+      "en": ""
+     },
+     {
+      "slot": "hair_color"
+     },
+     {
+      "cat": "hair",
+      "label": "ボブ",
+      "tag": "bob cut",
+      "en": "bob cut",
+      "group": "style"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "スーツケースを引く",
+      "tag": "rolling suitcase, walking",
+      "en": "walking with a rolling suitcase"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "framing",
+      "label": "全身",
+      "tag": "full body",
+      "en": "full body shot"
+     },
+     {
+      "cat": "place",
+      "label": "空港のロビー",
+      "tag": "airport, window, airplane, indoors",
+      "en": "in an airport lobby with big windows and airplanes outside"
+     },
+     {
+      "cat": "light",
+      "label": "昼",
+      "tag": "daytime",
+      "en": "in daytime"
+     }
+    ],
+    "neg_presets": [
+     "anima_quality",
+     "anima_multi",
+     "sfw",
+     "text"
+    ],
+    "neg_free": "logo, brand name"
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.5
+   },
+   "slots": {
+    "hair_color": {
+     "label_ja": "髪の色",
+     "label_en": "Hair color",
+     "cat": "hair",
+     "group": "color",
+     "default": "茶髪"
+    },
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "beige trench coat, white blouse, jeans"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "にっこり"
+    }
+   }
+  },
+  {
+   "id": "scene-vet-klein",
+   "category": "scene",
+   "mode": "klein",
+   "title_ja": "仕事：動物病院（klein）",
+   "title_en": "Work: veterinarian (klein)",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "hair",
+      "label": "茶色のショート",
+      "tag": "short brown hair",
+      "en": "short brown hair"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "犬をなでる",
+      "tag": "petting a dog",
+      "en": "gently petting a golden dog on the examination table"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "place",
+      "label": "動物病院の診察室",
+      "tag": "veterinary clinic, indoors",
+      "en": "in a bright veterinary clinic examination room"
+     },
+     {
+      "cat": "light",
+      "label": "朝",
+      "tag": "morning, soft light",
+      "en": "in soft morning light"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     }
+    ]
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 4,
+    "cfg": 1.0
+   },
+   "slots": {
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "a white lab coat over a light blue shirt"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "warm smile"
+    }
+   }
+  },
+  {
+   "id": "scene-train-window-klein",
+   "category": "scene",
+   "mode": "klein",
+   "title_ja": "旅：電車の窓ぎわの席（klein）",
+   "title_en": "Travel: train window seat (klein)",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "hair",
+      "label": "長い黒髪",
+      "tag": "long black hair",
+      "en": "long black hair"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "窓の外を見る",
+      "tag": "sitting by the window, looking outside",
+      "en": "sitting by the window and looking outside"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "place",
+      "label": "電車の中",
+      "tag": "train interior, window, countryside scenery",
+      "en": "in a train seat with countryside scenery passing outside"
+     },
+     {
+      "slot": "light"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     }
+    ]
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 4,
+    "cfg": 1.0
+   },
+   "slots": {
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "a cream knit sweater"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "calm smile"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "昼"
+    }
+   }
+  },
+  {
+   "id": "scene-reading-sofa-klein",
+   "category": "scene",
+   "mode": "klein",
+   "title_ja": "趣味：ソファで読書（klein）",
+   "title_en": "Hobby: reading on a sofa (klein)",
+   "state": {
+    "subject": "f",
+    "age": "30s",
+    "chips": [
+     {
+      "cat": "hair",
+      "label": "ゆるいウェーブの茶髪",
+      "tag": "loose wavy brown hair",
+      "en": "loose wavy brown hair"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "本を読む",
+      "tag": "reading a book, sitting on a sofa",
+      "en": "sitting on a sofa and reading a book"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "place",
+      "label": "リビング",
+      "tag": "living room, indoors",
+      "en": "in a cozy living room with a floor lamp"
+     },
+     {
+      "slot": "light"
+     },
+     {
+      "cat": "framing",
+      "label": "ひざ上",
+      "tag": "cowboy shot",
+      "en": "knees-up shot"
+     }
+    ]
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 4,
+    "cfg": 1.0
+   },
+   "slots": {
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "an oversized grey cardigan and long pants"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "ほほえみ"
+    },
+    "light": {
+     "label_ja": "光・時間帯",
+     "label_en": "Light",
+     "cat": "light",
+     "default": "昼"
+    }
+   }
+  },
+  {
+   "id": "scene-christmas-market-klein",
+   "category": "scene",
+   "mode": "klein",
+   "title_ja": "季節：クリスマスマーケット（klein）",
+   "title_en": "Season: Christmas market (klein)",
+   "state": {
+    "subject": "f",
+    "age": "20s",
+    "chips": [
+     {
+      "cat": "hair",
+      "label": "金髪のロング",
+      "tag": "long blonde hair",
+      "en": "long blonde hair"
+     },
+     {
+      "slot": "outfit"
+     },
+     {
+      "cat": "pose",
+      "label": "ホットドリンクを持つ",
+      "tag": "holding a warm cup",
+      "en": "holding a warm cup with both hands"
+     },
+     {
+      "slot": "expression"
+     },
+     {
+      "cat": "place",
+      "label": "クリスマスマーケット",
+      "tag": "christmas market, outdoors",
+      "en": "at an outdoor Christmas market with wooden stalls"
+     },
+     {
+      "cat": "light",
+      "label": "電飾の明かり",
+      "tag": "night, string lights",
+      "en": "at night under warm string lights"
+     },
+     {
+      "cat": "framing",
+      "label": "胸から上",
+      "tag": "upper body",
+      "en": "upper body shot"
+     }
+    ]
+   },
+   "settings": {
+    "width": 832,
+    "height": 1216,
+    "steps": 4,
+    "cfg": 1.0
+   },
+   "slots": {
+    "outfit": {
+     "label_ja": "服",
+     "label_en": "Outfit",
+     "cat": "clothes",
+     "default": "a red wool coat and a white scarf"
+    },
+    "expression": {
+     "label_ja": "表情",
+     "label_en": "Expression",
+     "cat": "expression",
+     "default": "warm smile"
+    }
+   }
+  },
+  {
    "id": "outfit-office-casual",
    "category": "outfit",
    "mode": "anima",
@@ -2633,6 +7234,386 @@
    "slots": {}
   },
   {
+   "id": "outfit-hoodie",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "普段着：パーカー",
+   "title_en": "Casual: hoodie",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "パーカーとジーンズ",
+      "tag": "hoodie, jeans",
+      "en": "a hoodie and jeans"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-denim-jacket",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "普段着：デニムジャケット",
+   "title_en": "Casual: denim jacket",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "デニムジャケットとロングスカート",
+      "tag": "denim jacket, white t-shirt, long skirt",
+      "en": "a denim jacket over a white T-shirt with a long skirt"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-leather-jacket",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "普段着：レザージャケット",
+   "title_en": "Casual: leather jacket",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "レザージャケット",
+      "tag": "black leather jacket, black pants, boots",
+      "en": "a black leather jacket, black pants and boots"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-overalls",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "普段着：オーバーオール",
+   "title_en": "Casual: overalls",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "オーバーオール",
+      "tag": "overalls, striped shirt, long sleeves",
+      "en": "denim overalls over a long-sleeved striped shirt"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-sweater-dress",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "冬服：ニットのロングワンピース",
+   "title_en": "Winter: long knit dress",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "ニットのロングワンピース",
+      "tag": "sweater dress, turtleneck, long sleeves, long dress",
+      "en": "a long turtleneck knit dress"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-down-jacket",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "冬服：ダウンジャケット",
+   "title_en": "Winter: down jacket",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "ダウンジャケット",
+      "tag": "down jacket, beanie, scarf, jeans",
+      "en": "a puffy down jacket, a beanie, a scarf and jeans"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-trench-coat",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "秋服：トレンチコート",
+   "title_en": "Autumn: trench coat",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "トレンチコート",
+      "tag": "trench coat, belt, turtleneck sweater",
+      "en": "a belted trench coat over a turtleneck sweater"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-knit-long-skirt",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "秋服：ニットとロングスカート",
+   "title_en": "Autumn: knit and long skirt",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "ニットとロングスカート",
+      "tag": "knit sweater, long skirt, beret",
+      "en": "a knit sweater, a long skirt and a beret"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-raincoat",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "雨の日：レインコート",
+   "title_en": "Rainy day: raincoat",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "レインコート",
+      "tag": "raincoat, hood up, rain boots",
+      "en": "a raincoat with the hood up and rain boots"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-skirt-suit",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "フォーマル：スカートのスーツ",
+   "title_en": "Formal: skirt suit",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "スカートのスーツ",
+      "tag": "business suit, black jacket, knee-length skirt, white collared shirt",
+      "en": "a black skirt suit with a knee-length skirt"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-pants-suit",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "フォーマル：パンツスーツ",
+   "title_en": "Formal: pants suit",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "パンツスーツ",
+      "tag": "pant suit, black jacket, black pants, white collared shirt",
+      "en": "a black pants suit with a white shirt"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-furisode",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "和装：振袖",
+   "title_en": "Japanese: furisode",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "振袖",
+      "tag": "furisode, kimono, floral print, obi",
+      "en": "a long-sleeved furisode kimono with a floral print"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-hakama",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "和装：袴",
+   "title_en": "Japanese: hakama",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "着物と袴",
+      "tag": "hakama, hakama skirt, kimono",
+      "en": "a kimono with a hakama"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-hanfu",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "中華風：漢服",
+   "title_en": "Chinese-style: hanfu",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "漢服",
+      "tag": "hanfu, chinese clothes, long sleeves, wide sleeves",
+      "en": "a flowing hanfu with long wide sleeves"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-maid-long",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "仕事の制服：ロングスカートのメイド服",
+   "title_en": "Work uniform: long maid dress",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "ロングスカートのメイド服",
+      "tag": "maid, long dress, long sleeves, white apron, maid headdress",
+      "en": "a classic long-sleeved maid dress with a long skirt and a white apron"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-scrubs",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "仕事の制服：看護師のスクラブ",
+   "title_en": "Work uniform: nurse scrubs",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "看護師のスクラブ",
+      "tag": "light blue scrubs, nurse",
+      "en": "light blue nurse scrubs"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-pilot",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "仕事の制服：パイロット",
+   "title_en": "Work uniform: pilot",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "パイロットの制服",
+      "tag": "pilot uniform, navy blue jacket, peaked cap, necktie",
+      "en": "a navy pilot uniform with a peaked cap"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-chef",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "仕事の制服：コックコート",
+   "title_en": "Work uniform: chef whites",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "コックコート",
+      "tag": "chef uniform, white jacket, chef hat, apron",
+      "en": "white chef whites with a chef hat and an apron"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-training",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "スポーツ：長袖のトレーニングウェア",
+   "title_en": "Sports: long-sleeved training wear",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "長袖のトレーニングウェア",
+      "tag": "sportswear, long sleeves, track pants, sneakers",
+      "en": "long-sleeved training wear, track pants and sneakers"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "outfit-gothic-long",
+   "category": "outfit",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ゴシック：黒のロングドレス",
+   "title_en": "Gothic: long black dress",
+   "state": {
+    "chips": [
+     {
+      "cat": "clothes",
+      "label": "黒のロングドレス",
+      "tag": "gothic, long black dress, long sleeves, high collar, lace trim",
+      "en": "a long black gothic dress with long sleeves, a high collar and lace trim"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
    "id": "composition-bust-up",
    "category": "composition",
    "mode": "anima",
@@ -2802,6 +7783,189 @@
    "slots": {}
   },
   {
+   "id": "composition-dutch-angle",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "斜めに傾けた構図",
+   "title_en": "Dutch angle",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "ひざ上の斜め構図",
+      "tag": "cowboy shot, dutch angle",
+      "en": "a tilted knees-up shot"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-over-shoulder",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "肩越しに振り返る",
+   "title_en": "Over the shoulder",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "肩越しの胸から上",
+      "tag": "upper body, looking back, looking at viewer",
+      "en": "an upper-body shot looking back over the shoulder"
+     },
+     {
+      "cat": "height",
+      "label": "後ろから",
+      "tag": "from behind",
+      "en": "seen from behind"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-back-look-back",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "後ろ姿から振り向く（全身）",
+   "title_en": "From behind, looking back (full body)",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "全身の後ろ姿",
+      "tag": "full body, looking back",
+      "en": "a full-body shot from behind, turning to look back"
+     },
+     {
+      "cat": "height",
+      "label": "後ろから",
+      "tag": "from behind",
+      "en": "seen from behind"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-two-shot",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "2 人並び",
+   "title_en": "Two-shot side by side",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "並んだ胸から上",
+      "tag": "upper body, side-by-side",
+      "en": "an upper-body two-shot standing side by side"
+     }
+    ]
+   },
+   "slots": {},
+   "note_ja": "人物を「女性 2 人」などにしてから使います。"
+  },
+  {
+   "id": "composition-sitting",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "座った全身",
+   "title_en": "Sitting, full body",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "座った全身",
+      "tag": "full body, sitting",
+      "en": "a full-body shot sitting down"
+     },
+     {
+      "cat": "height",
+      "label": "目の高さ",
+      "tag": "straight-on",
+      "en": "at eye level"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-lying-grass",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "草の上に寝転ぶ（真上から）",
+   "title_en": "Lying on grass, from above",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "草の上に寝転ぶ",
+      "tag": "full body, lying, on back, on grass",
+      "en": "a full-body shot lying on the grass"
+     },
+     {
+      "cat": "height",
+      "label": "真上から",
+      "tag": "from above",
+      "en": "seen from directly above"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-dynamic",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "動きのある構図",
+   "title_en": "Dynamic action",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "動きのある全身",
+      "tag": "full body, dynamic pose, dynamic angle, motion blur",
+      "en": "a dynamic full-body action shot"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "composition-symmetry",
+   "category": "composition",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "中央に置いた左右対称",
+   "title_en": "Centered and symmetrical",
+   "state": {
+    "chips": [
+     {
+      "cat": "framing",
+      "label": "中央の左右対称",
+      "tag": "cowboy shot, symmetry, centered",
+      "en": "a centered, symmetrical knees-up shot"
+     },
+     {
+      "cat": "height",
+      "label": "目の高さ",
+      "tag": "straight-on",
+      "en": "at eye level"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
    "id": "light-evening",
    "category": "light",
    "mode": "anima",
@@ -2935,6 +8099,158 @@
    "slots": {}
   },
   {
+   "id": "light-blue-hour",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ブルーアワー",
+   "title_en": "Blue hour",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "ブルーアワー",
+      "tag": "blue hour, twilight, dusk",
+      "en": "in the deep blue light of dusk"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-neon",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ネオンの光",
+   "title_en": "Neon light",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "ネオンの光",
+      "tag": "neon lights, night, colorful",
+      "en": "lit by colorful neon lights at night"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-candle",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ろうそくの明かり",
+   "title_en": "Candlelight",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "ろうそくの明かり",
+      "tag": "candlelight, dim lighting, warm lighting",
+      "en": "in warm, dim candlelight"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-studio",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "スタジオのやわらかい照明",
+   "title_en": "Studio softbox",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "スタジオ照明",
+      "tag": "studio lighting, soft lighting",
+      "en": "in soft studio lighting"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-overcast",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "くもり空",
+   "title_en": "Overcast",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "くもり空",
+      "tag": "overcast, cloudy sky, soft light",
+      "en": "under a soft overcast sky"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-golden-rim",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "夕日の逆光（髪のふち）",
+   "title_en": "Golden backlight rim",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "夕日の逆光",
+      "tag": "backlighting, golden hour, rim light",
+      "en": "with golden-hour backlight outlining the hair"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-moonlight",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "月明かり",
+   "title_en": "Moonlight",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "月明かり",
+      "tag": "moonlight, night, full moon",
+      "en": "under bright moonlight at night"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "light-sunrise",
+   "category": "light",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "日の出",
+   "title_en": "Sunrise",
+   "state": {
+    "chips": [
+     {
+      "cat": "light",
+      "label": "日の出",
+      "tag": "sunrise, dawn, morning",
+      "en": "at sunrise"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
    "id": "style-anime",
    "category": "style",
    "mode": "anima",
@@ -3044,6 +8360,121 @@
       "label": "絵本風",
       "tag": "storybook illustration",
       "en": "storybook illustration style"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "style-cel-flat",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "セル塗り（フラット）",
+   "title_en": "Flat cel shading",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "セル塗り",
+      "tag": "cel shading, flat color",
+      "en": "flat cel-shaded anime style"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "style-pastel",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "パステル調",
+   "title_en": "Pastel colors",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "パステル",
+      "tag": "pastel colors, soft colors",
+      "en": "soft pastel color palette"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "style-ink-sketch",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ペン画のスケッチ",
+   "title_en": "Ink sketch",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "ペン画",
+      "tag": "sketch, ink (medium), lineart, monochrome",
+      "en": "monochrome ink sketch with loose lineart"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "style-oil-painting",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "油絵風",
+   "title_en": "Oil painting",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "油絵",
+      "tag": "oil painting (medium), traditional media",
+      "en": "classic oil painting style"
+     }
+    ]
+   },
+   "slots": {}
+  },
+  {
+   "id": "style-pixel-art",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "ドット絵風",
+   "title_en": "Pixel art",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "ドット絵",
+      "tag": "pixel art",
+      "en": "pixel art style"
+     }
+    ]
+   },
+   "slots": {},
+   "note_ja": "Animagine の「pixel art」タグです。細部はつぶれやすいので、胸から上など大きめの構図向けです。"
+  },
+  {
+   "id": "style-film-still",
+   "category": "style",
+   "mode": "anima",
+   "merge": true,
+   "title_ja": "映画のワンシーン風",
+   "title_en": "Cinematic film still",
+   "state": {
+    "chips": [
+     {
+      "cat": "style",
+      "label": "映画のワンシーン",
+      "tag": "film grain, cinematic, depth of field",
+      "en": "cinematic film still with film grain and shallow depth of field"
      }
     ]
    },
@@ -3281,6 +8712,240 @@
      "default": "固定"
     }
    }
+  },
+  {
+   "id": "video-smile-look",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "笑ってこっちを見る",
+   "title_en": "Smile, then look at the viewer",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "笑ってこっちを見る",
+      "tag": "smile",
+      "en": "smiles softly, then turns {p} eyes to look straight at the camera"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-hair-tuck",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "髪を耳にかける",
+   "title_en": "Tuck hair behind the ear",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "髪を耳にかける",
+      "tag": "hair tuck",
+      "en": "slowly tucks a strand of hair behind {p} ear with one hand"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-turn-page",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "本のページをめくる",
+   "title_en": "Turn a page",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "ページをめくる",
+      "tag": "turn page",
+      "en": "looks down at the open book and slowly turns a page"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-sip",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "飲み物をひと口",
+   "title_en": "Take a sip",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "ひと口飲む",
+      "tag": "sip",
+      "en": "lifts the cup, takes a small sip, then lowers it again"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-wave-both",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "両手で手を振る",
+   "title_en": "Wave with both hands",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "両手で手を振る",
+      "tag": "wave both",
+      "en": "raises both hands and waves happily"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-lean-in",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "少し身を乗り出す",
+   "title_en": "Lean in a little",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "少し身を乗り出す",
+      "tag": "lean",
+      "en": "leans in a little toward the camera and smiles warmly"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-look-up-sky",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "空を見上げる",
+   "title_en": "Look up at the sky",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "空を見上げる",
+      "tag": "look up",
+      "en": "slowly raises {p} face to look up at the sky"
+     },
+     {
+      "cat": "motion",
+      "label": "そよ風",
+      "tag": "breeze",
+      "en": "__breeze__"
+     },
+     {
+      "slot": "camera"
+     }
+    ]
+   },
+   "slots": {
+    "camera": {
+     "label_ja": "カメラ",
+     "label_en": "Camera",
+     "cat": "camera",
+     "default": "固定"
+    }
+   }
+  },
+  {
+   "id": "video-still-pan-left",
+   "category": "video",
+   "mode": "wan",
+   "merge": true,
+   "title_ja": "人物は静止・左へ横移動",
+   "title_en": "Still subject, slow pan left",
+   "state": {
+    "chips": [
+     {
+      "cat": "motion",
+      "label": "静かに呼吸",
+      "tag": "breathe still",
+      "en": "breathes gently and holds still"
+     },
+     {
+      "cat": "camera",
+      "label": "左へ横移動",
+      "tag": "pan left",
+      "en": "Camera pan shot, the camera moves steadily to the left across the scene."
+     }
+    ]
+   },
+   "slots": {}
   }
  ]
 }
