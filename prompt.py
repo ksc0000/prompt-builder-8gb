@@ -184,6 +184,9 @@ def build_wan(state, vocab):
         clauses.append(f'{who} ' + ', then '.join(subj_moves))
     if not clauses:
         clauses.append(f'{who} {"breathe" if plural else "breathes"} gently and {"stay" if plural else "stays"} still')
+    # 風だけ・カメラだけの選び方でも、必ず大人の指定を入れる
+    if not any(who in c for c in clauses):
+        clauses.insert(0, 'adult')
     exprs = [c['en'] for c in by.get('vexpr', [])]
     body = ', '.join(clauses + exprs + [c['en'] or c['tag'] for c in by.get('free', [])])
     if state.get('return_text'):

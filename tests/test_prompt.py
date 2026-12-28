@@ -69,6 +69,14 @@ class Assemble(unittest.TestCase):
         self.assertEqual(P.build(st, V)['positive'],
             '1girl, the adult woman raises one hand and waves in greeting, smiling, locked-off static camera, anime illustration, cowboy shot, eye-level camera, consistent character design and outfit, clean lineart, flat colors, bookstore background')
 
+    def test_wan_always_says_adult(self):
+        breeze = {'cat': 'motion', 'tag': '__breeze__', 'en': '__breeze__', 'w': 1}
+        cam = chip('camera', '寄る')
+        for sub in ('f', 'm', 'ff', 'mm', 'fm'):
+            for chips in ([], [breeze], [cam], [breeze, cam], [{'cat': 'free', 'tag': 'rain', 'en': 'rain', 'w': 1}]):
+                r = P.build({'mode': 'wan', 'subject': sub, 'neg_presets': [], 'chips': chips}, V)
+                self.assertRegex(r['positive'], r'\badult\b')
+
     def test_wan_camera_lead_and_return(self):
         st = {'mode': 'wan', 'subject': 'm', 'return_text': True, 'chips': [chip('motion', 'まばたき'), chip('camera', '寄る')]}
         p = P.build(st, V)['positive']
