@@ -1,7 +1,9 @@
-# prompt-builder-8gb（仮の名前）
+# prompt-builder-8gb
 
 ボタンと自由入力でプロンプトを組み立てて、その場で ComfyUI に生成させるローカルの Web 画面です。
 8 GB の VRAM の GPU で動くように、モデル・解像度・手順を絞ってあります。
+
+![ボタンを選ぶとプロンプトができ、絵が並ぶ（紹介動画。実際の画面は下）](docs/images/demo.gif)
 
 - **絵（Animagine XL 4.0）**：Danbooru 風のタグを並べ、強さ（`(tag:1.2)`）も ＋／− で変えられる
 - **絵（FLUX.2 klein 4B）**：文章で書く。参照画像を入れると「同じ人物で別の場面」
